@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="grade-calculator-version" content="2.0.4">
+<meta name="grade-calculator-version" content="2.0.5">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f5f7">
@@ -55,6 +55,7 @@ input.score-range:focus-visible{outline:2px solid var(--accent);outline-offset:1
 #schoolFull{font-size:15px;margin-bottom:8px}#gpa, #page-settings details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}#gpa summary,#page-settings summary{cursor:pointer;color:var(--accent);font-weight:600}
 #sourceLinks,.grow,.gplan{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:end}#sourceLinks a,#dbLink{color:var(--accent);font-size:13px}.grow select,.grow label,.gplan label{flex:1;min-width:92px}.grow select{padding:10px 6px;background:var(--field);color:var(--text);border-radius:10px;border:1px solid var(--line);min-height:44px}.grow label,.gplan label{font-size:12px}.grade-summary{color:var(--accent);font-size:18px;font-weight:700}#scale{white-space:pre-line;line-height:1.7}#schoolNote{margin-bottom:14px}
 @media(max-width:580px){#schoolCards{grid-template-columns:1fr;gap:8px}.school{padding:14px;gap:3px}.grow{padding-bottom:10px;border-bottom:1px solid var(--line)}.grow select,.grow label{min-width:38%}.gplan label{min-width:100%}}
+.quick-targets .exam-points{display:block;font-size:11px;line-height:1.4;font-weight:500;margin-top:2px}.quick-targets[hidden]{display:none}
 </style>
 </head>
 <body><div id="choose" hidden><div class="topline"><p id="groupName">GO8</p><div class="controls"><button id="pickLang" class="control">&#x4e2d;&#x6587;</button><button id="pickTheme" class="control" aria-label="Theme">◐</button></div></div><h1 id="pickerHeading">Grade Calculator</h1><p id="pickTitle"></p><input type="search" id="findSchool" aria-labelledby="pickTitle"><div id="schoolCards"></div><button class="small-button" id="pickCancel"></button></div><main class="app-shell" hidden><nav class="appnav" aria-label="Main navigation"><button type="button" data-go="home" id="nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i18n="calculators">Calculators</span></button><button type="button" data-go="my" id="nav-my"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg><span data-i18n="myUnits">My units</span></button><button type="button" data-go="settings" id="nav-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 2 4 0 1 3 3 1 3-1 2 4-2 3 0 2 2 3-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-3v-2L1 9l2-4 3 1 3-1Z" transform="translate(1 1) scale(.91)"/></svg><span data-i18n="settings">Settings</span></button></nav><div class="workspace">
@@ -129,6 +130,11 @@ function picker(show){
  if(show){$('findSchool').value='';drawChoices();window.scrollTo(0,0)}
 }
 function labels(){
+ if(['anu','uwa','ade'].includes(sid)){
+  let note=$('examScaleNote');
+  if(!note){note=document.createElement('p');note.id='examScaleNote';note.className='hint';$('quickTargets').after(note)}
+  note.textContent=creditText('Standard graded courses only. Each button shows the overall course mark and grade points.','\u4ec5\u9002\u7528\u4e8e\u6807\u51c6\u8ba1\u5206\u8bfe\u7a0b。\u6309\u94ae\u663e\u793a\u5355\u8bfe\u603b\u5206\u95e8\u69db\u548c\u5bf9\u5e94\u7ee9\u70b9。','\u50c5\u9069\u7528\u65bc\u6a19\u6e96\u8a08\u5206\u8ab2\u7a0b。\u6309\u9215\u986f\u793a\u55ae\u8ab2\u7e3d\u5206\u9580\u6abb\u548c\u5c0d\u61c9\u7e3e\u9ede。');
+ }
  for(const id of ['past1','past2','next1','next2'])setupCredit($(id),'wam');
  setupCredit($('unitCredits'),'unit');
  showCredit($('unitCredits'),'unit',$('unitCreditsCreditError'));
@@ -152,7 +158,7 @@ function labels(){
  for(const i of S[8]){const a=document.createElement('a');a.href=sources[i];a.target='_blank';a.rel='noopener';a.textContent=L('Source ','\u6765\u6e90 ')+(S[8].indexOf(i)+1)+' ↗';$('sourceLinks').append(a)}
  $('dbTitle').textContent=L('Course database','\u8bfe\u7a0b\u6570\u636e\u5e93');
  $('changeLog').textContent=L('Changelog','\u66f4\u65b0\u65e5\u5fd7');
- $('changes').textContent=L('2.0.4 · Credit input checks. 2.0.3 · Traditional Chinese. 2.0.2 · University cards follow QS 2027.','2.0.4 \u00b7 \u5b66\u5206\u68c0\u67e5\u30022.0.3 · \u7e41\u9ad4\u4e2d\u6587。2.0.2 · \u9009\u6821\u9875\u6309 QS 2027 \u6392\u5e8f\u3002')+' '+L('2.0.1 · Single-language university cards and multi-semester planning tips.','2.0.1 · \u9009\u6821\u9875\u6309\u5f53\u524d\u8bed\u8a00\u663e\u793a，\u65b0\u589e\u8de8\u5b66\u671f\u586b\u5199\u63d0\u793a。')+' '+L('2.0.0 preview · University profiles, separate records, credit search and GPA planning.','2.0.0 \u9884\u89c8\u7248 · \u65b0\u589e\u5b66\u6821\u9009\u62e9、\u72ec\u7acb\u8bb0\u5f55、\u5b66\u5206\u641c\u7d22\u53ca GPA \u89c4\u5212。');
+ $('changes').textContent=L('2.0.5 · Final Exam grade points. 2.0.4 · Credit input checks. 2.0.3 · Traditional Chinese. 2.0.2 · University cards follow QS 2027.','2.0.5 · GPA · 2.0.4 \u00b7 \u5b66\u5206\u68c0\u67e5\u30022.0.3 · \u7e41\u9ad4\u4e2d\u6587。2.0.2 · \u9009\u6821\u9875\u6309 QS 2027 \u6392\u5e8f\u3002')+' '+L('2.0.1 · Single-language university cards and multi-semester planning tips.','2.0.1 · \u9009\u6821\u9875\u6309\u5f53\u524d\u8bed\u8a00\u663e\u793a，\u65b0\u589e\u8de8\u5b66\u671f\u586b\u5199\u63d0\u793a。')+' '+L('2.0.0 preview · University profiles, separate records, credit search and GPA planning.','2.0.0 \u9884\u89c8\u7248 · \u65b0\u589e\u5b66\u6821\u9009\u62e9、\u72ec\u7acb\u8bb0\u5f55、\u5b66\u5206\u641c\u7d22\u53ca GPA \u89c4\u5212。');
  $('schoolNotice').textContent=L('Records and backups apply to this university only. Shared browser profiles share local records.','\u8bb0\u5f55\u548c\u5907\u4efd\u4ec5\u5bf9\u5e94\u5f53\u524d\u5927\u5b66。\u5171\u7528\u540c\u4e00\u6d4f\u89c8\u5668\u914d\u7f6e\u7684\u7528\u6237\u4e5f\u80fd\u770b\u5230\u672c\u5730\u8bb0\u5f55。');
  for(const key of ['handbook','catalogSourceLink','official'])document.querySelector('[data-i18n="'+key+'"]').href=key==='official'?sources[S[8][0]]:S[9];
  document.querySelector('[data-i18n="catalogSourceLink"]').hidden=true;
@@ -228,7 +234,15 @@ function loadSchools(){
  }
  const qt=$('quickTargets');qt.replaceChildren();qt.hidden=!S[6].length;qt.style.gridTemplateColumns='repeat(auto-fit,minmax(56px,1fr))';
  for(const n of S[6].slice(1)){
-  const b=document.createElement('button');b.className='small-button';b.dataset.target=n;b.textContent=band(S,n)+' '+n;
+  const b=document.createElement('button');b.className='small-button';b.dataset.target=n;const code=band(S,n);
+  b.textContent=code+' '+n;
+  if(['anu','uwa','ade'].includes(sid)){
+   b.append('%');
+   const points=document.createElement('span');
+   points.className='exam-points';
+   points.textContent=S[7][code]+'/7';
+   b.append(points);
+  }
   b.onclick=()=>{simulate=false;$('examTarget').value=String(n);updateExam();saveAll()};qt.append(b);
  }
 }
