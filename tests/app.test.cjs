@@ -11,7 +11,7 @@ function load(names, ctx={}) {
   return ctx;
 }
 test('parse both pages and check offline assets',()=>{
-  for(const page of [html, read('website/download.html')]){
+  for(const page of [html, read('website/download.html'),read('website/pwa.html')]){
     assert.ok(scripts(page).length);
     scripts(page).forEach(src=>new vm.Script(src));
   }
@@ -52,4 +52,23 @@ test('four distinct direct downloads in generated site',()=>{
   assert.equal(files.length,4);
   for(const arch of ['arm64','x64'])for(const os of ['mac','win'])
     assert.ok(files.includes(require('../package.json').build[os].artifactName.replace('${arch}',arch)));
+});
+test('exam target and incorrect weights',()=>{
+  const els={examTarget:{value:'80'},examGrade:{},examHint:{},examResult:{classList:{remove(){},add(){}}}};
+  const ctx=load(['valid','validText','gradeFor','format','updateExam'],{
+    document:{querySelectorAll:()=>[]},$:id=>els[id],examImport:null,tr:k=>k,
+    message:(el,text)=>el.textContent=text,
+    examFields:[70,60,40,80].map(n=>({value:String(n),valueAsNumber:n,setAttribute(){}}))
+  });
+  ctx.updateExam();assert.equal(els.examResult.textContent,'95.000');
+  ctx.examFields[1].valueAsNumber=61;ctx.updateExam();
+  assert.equal(els.examHint.textContent,'examWeightError');
+});
+test('My Units backup validation and duplicate IDs',()=>{
+  const ctx=load(['validBackup','validYear','validTerm'],{wamFields:[{id:'current'}],examFields:[]});
+  const unit={id:'test',name:'ABC1234',year:'2026',term:'S1',rows:[]};
+  const b={format:'grade-calculator-backup',version:1,language:'en',theme:'dark',
+    data:{inputs:{current:''},units:[unit],activeId:unit.id,driver:'target'}};
+  assert.equal(ctx.validBackup(b),true);
+  b.data.units.push(unit);assert.equal(ctx.validBackup(b),false);
 });
