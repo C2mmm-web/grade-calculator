@@ -2,7 +2,7 @@
   <img src="lite/website/icon-192.png" width="80" height="80" alt="">
   <h1>Grade Calculator</h1>
   <p><strong>Plan your WAM, track assessment marks and find the exam score you need.</strong></p>
-  <p>Lite 1.5.2 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
+  <p>Lite 1.5.3 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
   <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
   <p><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#worked-example">Worked example</a> &nbsp; · &nbsp; <a href="#wam-planning">WAM planning</a> &nbsp; · &nbsp; <a href="#backups">Backups</a> &nbsp; · &nbsp; <a href="#development">Development</a></p>
 </div>
@@ -165,7 +165,7 @@ Publish only the contents of **lite/website**. For a manual upload, run the foll
 (cd lite/website && zip -r ../../Grade-Calculator-Lite.zip .)
 ```
 
-Check that index.html, the manifest, icons, sw.js, _headers and _redirects are at the archive root. Upload the archive to the existing Netlify project. When changing cached files, update the cache version in sw.js. Verify the production URL, both languages, a sample calculation and offline reopening.
+Check that index.html, the manifest, icons, sw.js, _headers and _redirects are at the archive root. Upload the archive to the existing Netlify project. For each deployment, increment the version in version.json, the HTML version meta tag and sw.js together. Online navigation requests the current deployed homepage. Open windows check for updates every minute while visible and when brought back online or into focus. Reloads wait for editing to finish. Offline navigation uses the last cached copy. Verify the production URL, both languages, a sample calculation and offline reopening.
 
 </details>
 

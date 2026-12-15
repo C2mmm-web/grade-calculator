@@ -102,3 +102,32 @@ test('Native installation only',()=>{
  assert.match(html,/serviceWorker.register/);
  new vm.Script(read('website/sw.js'));
 });
+
+test('all entry URLs prefer the current deployment and share an offline copy',async()=>{
+ const scope='https://example.test/',events={},store=new Map(),requests=[];
+ let offline=false,version='1.5.3';
+ const cache={put:async(k,r)=>store.set(k,r),addAll:async()=>{}};
+ const ctx={URL,Request,Response,console,self:{location:new URL(scope),registration:{scope},skipWaiting(){},addEventListener:(k,fn)=>events[k]=fn},
+ caches:{open:async()=>cache,match:async k=>store.get(k)?.clone()},
+ fetch:async(k,opts)=>{requests.push(k);assert.equal(opts.cache,'no-store');if(offline)throw Error('offline');return new Response('<meta name="grade-calculator-version" content="'+version+'">')}};
+ vm.runInNewContext(read('website/sw.js'),ctx);
+ let result;
+ events.install({waitUntil:r=>result=r});await result;
+ async function visit(path){
+   events.fetch({request:{url:scope+path,method:'GET',mode:'navigate'},respondWith:r=>result=r});
+   return (await result).text();
+ }
+ version='1.5.4';
+ for(const path of ['','?review=1','index.html','index?other=1'])assert.ok((await visit(path)).includes(version));
+ offline=true;assert.ok((await visit('?offline')).includes('1.5.4'));
+ offline=false;version='1.5.5';assert.ok((await visit('')).includes(version));
+ assert.ok(requests.every(k=>k===scope));
+});
+test('release markers agree and version comparisons are numeric',()=>{
+ const version=JSON.parse(read('website/version.json')).version;
+ assert.ok(html.includes('name="grade-calculator-version" content="'+version+'"'));
+ assert.ok(read('website/sw.js').includes('lite-v'+version+"'"));
+ const ctx={};vm.runInNewContext(html.slice(html.indexOf('function newerVersion'),html.indexOf('async function initPwa')),ctx);
+ assert.ok(ctx.newerVersion('1.5.10','1.5.9'));
+ for(const v of [version,'1.5.2','broken'])assert.equal(ctx.newerVersion(v,version),false);
+});

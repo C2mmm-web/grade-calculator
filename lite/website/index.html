@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="grade-calculator-version" content="1.5.3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f5f7">
@@ -235,11 +236,49 @@ $('settingsCatalog').addEventListener('click',()=>$('catalogFile').click());
 function validBackup(b){const v=b?.data;if(b?.format!=='grade-calculator-backup'||b.version!==1||!v||!Array.isArray(v.units)||!v.units.length||v.units.length>200||!v.inputs||typeof v.inputs!=='object'||!['nextScore','target'].includes(v.driver)||!['zh','en'].includes(b.language)||!['light','dark','system'].includes(b.theme))return false;const ids=new Set();for(const u of v.units){if(!u||typeof u.id!=='string'||!u.id||u.id.length>200||ids.has(u.id)||typeof u.name!=='string'||u.name.length>160||!validYear(u.year)||!validTerm(u.term)||!Array.isArray(u.rows)||u.rows.length>200)return false;ids.add(u.id);for(const r of u.rows)if(!r||!['name','weight','score','max'].every(k=>typeof r[k]==='string'&&r[k].length<=200))return false;}if(!ids.has(v.activeId)||![...wamFields,...examFields].every(e=>typeof v.inputs[e.id]==='string'&&v.inputs[e.id].length<=100)||v.examImport&&!validExamImport(v.examImport))return false;if(b.catalogue!=null&&(!Array.isArray(b.catalogue.list)||b.catalogue.list.length>30000||!b.catalogue.list.every(x=>x&&typeof x.code==='string'&&/^[A-Z]{2,6}\d{3,6}[A-Z]?$/.test(x.code)&&typeof x.title==='string'&&x.title.length<=500)))return false;return true;}
 $('exportData').addEventListener('click',()=>{const b={format:'grade-calculator-backup',version:1,data:snapshot(),language,theme,catalogue:catalog.length?{list:catalog,source:catalogSource}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='grade-calculator-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message($('backupStatus'),tr('backupExported'));});
 $('importData').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>12000000)throw Error('size');const b=JSON.parse(await f.text());if(!validBackup(b))throw Error('schema');if(!confirm(tr('backupConfirm')))return;const v=b.data;units=v.units.map(u=>({...u,year:u.year||'',term:u.term||'',rows:normalizeRows(u.rows)}));activeId=v.activeId;rows=activeUnit().rows;for(const el of [...wamFields,...examFields])el.value=v.inputs[el.id];driver=v.driver==='target'?target:nextScore;simulate=typeof v.simMark==='string'&&validText(v.simMark);if(simulate)$('examResult').value=v.simMark;examImport=v.examImport||null;if(b.catalogue?.list.length)adoptCatalog(b.catalogue.list,'import');renderUnitList();renderRows();setTheme(b.theme);setLanguage(language);setPage('settings');saveAll();message($('backupStatus'),tr('backupOK'));}catch(err){message($('backupStatus'),tr('backupBad'),true);}finally{e.target.value='';}});
+function newerVersion(candidate,current){
+ if(typeof candidate!=='string'||!/^\d+\.\d+\.\d+$/.test(candidate))return false;
+ const parts=current.split('.').map(Number);
+ const diff=candidate.split('.').map((n,i)=>Number(n)-parts[i]).find(n=>n!==0);
+ return diff>0;
+}
 async function initPwa(){
  if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:')return;
  try{
  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{});});
+ const current=document.querySelector('meta[name="grade-calculator-version"]').content;
+ let busy=false,pending=false,lastEdit=0,timer;
+ function applyUpdate(){
+   if(!pending||document.hidden)return;
+   if(Date.now()-lastEdit<5000||document.activeElement?.matches('input,select,textarea,[contenteditable]')||!$('storageWarning').hidden||page==='search'){
+     clearTimeout(timer);timer=setTimeout(applyUpdate,3000);return;
+   }
+   pending=false;
+   location.reload();
+ }
+ async function checkVersion(){
+   if(document.hidden||busy||!navigator.onLine)return;
+   busy=true;
+   try{
+     const res=await fetch('./version.json',{cache:'no-store'});
+     if(!res.ok)return;
+     const data=await res.json();
+     if(newerVersion(data.version,current)){
+       await reg.update();
+       const fresh=await fetch('./',{cache:'no-store'});
+       if(fresh.ok&&(await fresh.text()).includes('name="grade-calculator-version" content="'+data.version+'"')){
+         pending=true;applyUpdate();
+       }
+     }
+   }catch{}finally{busy=false;}
+ }
+ document.addEventListener('input',()=>{lastEdit=Date.now();},true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion();});
+ window.addEventListener('online',checkVersion);
+ window.addEventListener('pageshow',e=>{if(e.persisted)checkVersion();});
+ navigator.serviceWorker.addEventListener('controllerchange',checkVersion);
+ setInterval(checkVersion,60000);
+ checkVersion();
  }catch(error){console.warn('Offline cache unavailable',error);}
 }
 readSaved();renderUnitList();renderRows();setPage(page);setTheme(theme);setLanguage(language);saveAll();if(!catalog.length)loadCatalog();initPwa();
