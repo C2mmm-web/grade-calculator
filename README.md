@@ -67,7 +67,6 @@ Open the [calculator](https://unrivaled-biscotti-cce74a.netlify.app/) online. Us
 - **iPhone or iPad**. In Safari, choose Share > Add to Home Screen and confirm.
 - **Android**. In Chrome, choose Install app or Add to Home screen.
 - **Mac**. In Safari on macOS 14 or later, choose File > Add to Dock.
-- **Windows**. In Edge or Chrome, look for an install icon in the address bar or an app installation option in the browser menu.
 
 Open the installed app once while connected. Cached calculator pages can work offline. New catalogue downloads, updates and external links need a connection. Clearing site data can remove both cached files and saved marks.
 

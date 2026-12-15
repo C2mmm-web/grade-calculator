@@ -84,3 +84,11 @@ test('English interface and documentation', () => {
     }
   }
 });
+
+test('Windows uses desktop downloads without a browser installation guide', () => {
+  assert.doesNotMatch(read('website/pwa.html'), /Windows/i);
+  assert.doesNotMatch(html, /pwaDesktop/);
+  for (const arch of ['x64','arm64']) {
+    assert.ok(read('website/download.html').includes('Grade-Calculator-Windows-' + arch + '.exe'));
+  }
+});
