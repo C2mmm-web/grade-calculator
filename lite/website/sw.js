@@ -1,4 +1,4 @@
-const VERSION = 'grade-calculator-pwa-lite-v1.5.4';
+const VERSION = 'grade-calculator-pwa-lite-v1.5.5';
 const SHELL = VERSION + '-shell';
 const BASE = self.registration.scope;
 const url = path => new URL(path, BASE).href;

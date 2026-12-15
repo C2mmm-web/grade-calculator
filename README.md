@@ -2,7 +2,7 @@
   <img src="lite/website/icon-192.png" width="80" height="80" alt="">
   <h1>Grade Calculator</h1>
   <p><strong>Plan your WAM, track assessment marks and find the exam score you need.</strong></p>
-  <p>Lite 1.5.4 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
+  <p>Lite 1.5.5 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
   <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
   <p><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#worked-example">Worked example</a> &nbsp; · &nbsp; <a href="#wam-planning">WAM planning</a> &nbsp; · &nbsp; <a href="#backups">Backups</a> &nbsp; · &nbsp; <a href="#development">Development</a></p>
 </div>
@@ -94,6 +94,12 @@ Let C be the combined weight of completed units and N the combined weight of pla
 The reverse calculation requires a positive planned weight. A required average above 100 means the target is unreachable with the planned workload. A rounded starting WAM can produce a small difference from an official result.
 
 </details>
+
+## Version and privacy
+
+Open **Settings → About** for the installed version, release date, GitHub repository, feedback and privacy information. **Check for updates** compares this copy with the version deployed to the same website. Changes in GitHub become available after deployment.
+
+Scores display up to three decimal places. For example, 76.500 appears as 76.5 and 76.818 remains unchanged.
 
 ## Backups
 

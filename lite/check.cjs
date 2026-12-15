@@ -23,8 +23,8 @@ test('weighted WAM, reverse target and invalid mark',()=>{
   const field=n=>({value:String(n),get valueAsNumber(){return Number(this.value)},setAttribute(){}});
   const ctx=load(['valid','format'],{syncRanges(){},base:[60,1,0,0,1].map(field),nextScore:field(90),target:field(0),message(){},hint:{},scoreHint:{},tr:k=>k});
   vm.runInNewContext(html.slice(html.indexOf('function update(){'),html.indexOf('base.forEach(el=>el.addEventListener')),ctx);
-  ctx.driver=ctx.nextScore; ctx.update(); assert.equal(ctx.target.value,'80.000');
-  ctx.driver=ctx.target; ctx.target.value='70';ctx.update();assert.equal(ctx.nextScore.value,'75.000');
+  ctx.driver=ctx.nextScore; ctx.update(); assert.equal(ctx.target.value,'80');
+  ctx.driver=ctx.target; ctx.target.value='70';ctx.update();assert.equal(ctx.nextScore.value,'75');
   ctx.target.value='101';ctx.update();assert.equal(ctx.nextScore.value,'');
 });
 test('assessment weights, unfinished rows, grade thresholds',()=>{
@@ -53,17 +53,17 @@ test('six sliders with bidirectional exam calculations and weight validation',()
  });
  vm.runInNewContext(html.slice(html.indexOf('let simulate='),html.lastIndexOf("for(const k of ['wam','unit','exam']){$('tab-")),ctx);
  assert.equal(vm.runInNewContext('ranges.size',ctx),6);
- ctx.updateExam();assert.equal(els.examResult.value,'95.000');
+ ctx.updateExam();assert.equal(els.examResult.value,'95');
  els.otherWeight.value='61';ctx.updateExam();assert.equal(els.examHint.textContent,'examWeightError');
  const set=(id,v)=>get(id).value=String(v);
  set('otherScore',80);set('otherWeight',50);set('examWeight',50);
- ctx.updateExam();assert.equal(els.examResult.value,'80.000');
+ ctx.updateExam();assert.equal(els.examResult.value,'80');
  els.examResult.range.value='90';els.examResult.range.input();
- assert.equal(els.examTarget.value,'85.000');
+ assert.equal(els.examTarget.value,'85');
  set('examResult',72.124);els.examResult.input();assert.equal(els.examTarget.value,'76.062');
- set('examTarget',70);els.examTarget.input();ctx.updateExam();assert.equal(els.examResult.value,'60.000');
+ set('examTarget',70);els.examTarget.input();ctx.updateExam();assert.equal(els.examResult.value,'60');
  set('examTarget',99);ctx.updateExam();assert.equal(els.examHint.textContent,'examImpossible');
- set('examWeight',0);set('otherWeight',100);set('examResult',90);els.examResult.input();assert.equal(els.examTarget.value,'80.000');
+ set('examWeight',0);set('otherWeight',100);set('examResult',90);els.examResult.input();assert.equal(els.examTarget.value,'80');
 });
 test('My Units backup validation and duplicate IDs',()=>{
   const ctx=load(['validBackup','validYear','validTerm'],{wamFields:[{id:'current'}],examFields:[]});
@@ -127,7 +127,7 @@ test('release markers agree and version comparisons are numeric',()=>{
  const version=JSON.parse(read('website/version.json')).version;
  assert.ok(html.includes('name="grade-calculator-version" content="'+version+'"'));
  assert.ok(read('website/sw.js').includes('lite-v'+version+"'"));
- const ctx={};vm.runInNewContext(html.slice(html.indexOf('function newerVersion'),html.indexOf('async function initPwa')),ctx);
+ const ctx={};vm.runInNewContext(html.slice(html.indexOf('function newerVersion'),html.indexOf('Object.assign(translations.en,{about:')),ctx);
  assert.ok(ctx.newerVersion('1.5.10','1.5.9'));
  for(const v of [version,'1.5.2','broken'])assert.equal(ctx.newerVersion(v,version),false);
 });
@@ -142,4 +142,16 @@ test('My units deletes by ID, respects cancellation and preserves the active mar
  accepted=true;ctx.removeSavedUnit('a');assert.equal(ctx.activeId,'b');assert.equal(ctx.rows,b.rows);
  ctx.units.push(a);ctx.removeSavedUnit('b');assert.equal(ctx.activeId,'a');assert.equal(ctx.rows,a.rows);
  ctx.removeSavedUnit('a');assert.equal(ctx.units[0].name,'');assert.equal(ctx.rows.length,0);assert.equal(saves,3);
+});
+
+test('compact numbers preserve significant decimals and blank entries',()=>{
+ const c=load(['format','compactInput']);
+ for(const [v,w] of [['80.000','80'],['76.500','76.5'],['76.818','76.818'],['0.010','0.01'],['0.000','0']]){
+  assert.equal(c.format(Number(v)),w);assert.equal(c.compactInput(v),w);
+ }
+ assert.equal(c.compactInput(''),'');
+});
+test('About distinguishes newer, older, current and malformed deployment versions',()=>{
+ const c={};vm.runInNewContext(html.slice(html.indexOf('function newerVersion'),html.indexOf('Object.assign(translations.en,{about:'))+html.split('\n').find(l=>l.startsWith('function versionState')),c);
+ for(const [v,state] of [['1.5.6','updateReady'],['1.5.5','latest'],['1.5.4','ahead'],[null,'failedCheck']])assert.equal(c.versionState(v,'1.5.5'),state);
 });
