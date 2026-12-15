@@ -10,7 +10,7 @@
 
 Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, tablet or computer. Search for your university by name or abbreviation and select its card. The app remembers your choice.
 
-**Languages** · Version 2.0.3 supports three languages. Tap the language button at the top right to cycle through **English → Simplified Chinese → Traditional Chinese**. You can also tap **Settings → Language**. The app remembers your choice across universities.
+**Languages** · The app supports three languages. Tap the language button at the top right to cycle through **English → Simplified Chinese → Traditional Chinese**. You can also tap **Settings → Language**. The app remembers your choice across universities.
 
 | I want to… | Where to go |
 | :--- | :--- |
@@ -45,6 +45,23 @@ Every university has **Unit Grade** and **Final Exam**. Available planners inclu
 The table shows which planners are available and the maximum GPA. **N/A** means the app does not offer that planner. See [calculation rules and university sources](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/RULES.md) for exclusions, grade thresholds and exceptions.
 
 **UWA** · The standard formulas and grade values match [UWA India’s published guidance](https://india.uwa.edu.au/current-students/assessment/results-and-progression). Applicability to every Australian program and cohort remains unverified.
+
+### Entering credits
+
+Use your transcript or handbook to identify eligible study. These checks catch typing errors in the calculator. They do not establish which units count for your degree.
+
+| University | Accepted inputs in this build |
+| :--- | :--- |
+| UNSW Sydney | Whole UOC. [Some courses span terms](https://www.handbook.unsw.edu.au/undergraduate/specialisations/2026/solaah). Count their credits once. |
+| Melbourne | Multiples of 6.25 points, including 12.5 and 18.75. See the [subject handbook](https://handbook.unimelb.edu.au/2027/subjects/audi90002). |
+| Sydney | Whole credit points, including [2-point units](https://www.sydney.edu.au/units/EDMT5533). |
+| ANU | Whole units, including [3-unit courses](https://programsandcourses.anu.edu.au/2026/course/POGO8132). |
+| Monash | WAM takes whole six-credit equivalents by level. For GPA and My Units enter actual credits in [multiples of six](https://publicpolicydms.monash.edu/Monash/documents/1935769). |
+| UQ | Whole units or 3.2 for applicable [UQ College courses](https://my.uq.edu.au/files/37376/uos_2025_2.pdf). Future totals can combine those values. Check eligibility separately. |
+| UWA | Multiples of six for weighted study. [LAWS5160 in 2026](https://www.handbooks.uwa.edu.au/year2026/unitdetails?code=LAWS5160) carries zero points. |
+| Adelaide University | Whole units in the new system. For [transition GPA](https://adelaide.edu.au/students/manage-study/assessments-exams/grade-point-average-and-weighted-average-mark/), choose the awarding institution before typing original units, such as 3 for the University of Adelaide or 4.5 for UniSA. |
+
+You can record zero-credit units in My Units. Exclude these from weighted calculations. Enter zero for an unused WAM level. The planner flags unsupported values without rounding them. Unusually large values trigger a reminder to check the total. If your official record falls outside the supported inputs, report the unit code and handbook year without sharing your grades.
 
 ## My Units
 
@@ -161,7 +178,7 @@ In **Settings → Data & storage**, open **Course database** to check the select
 
 ## Project information
 
-**Web build 2.0.3** · Check **Settings → About** for your version. The `main` branch still contains Monash Lite 1.5.5. The [eight-university source](https://github.com/C2mmm-web/grade-calculator/tree/go8-preview/lite) is a development snapshot without bundled course indexes.
+**Web build 2.0.4** · Check **Settings → About** for your version. The `main` branch still contains Monash Lite 1.5.5. The [eight-university source](https://github.com/C2mmm-web/grade-calculator/tree/go8-preview/lite) is a development snapshot without bundled course indexes.
 
 [Report an issue](https://github.com/C2mmm-web/grade-calculator/issues) · [Developer notes](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/VALIDATION.md)
 
