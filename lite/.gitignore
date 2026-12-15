@@ -1,0 +1,8 @@
+cache/
+__pycache__/
+website/data/
+mon.csv
+mon.urls
+nsw.urls
+ade.urls
+grade-calculator-*.json

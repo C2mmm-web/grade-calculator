@@ -1,8 +1,8 @@
-const VERSION = 'grade-calculator-pwa-lite-v1.5.5';
+const VERSION = 'grade-calculator-pwa-lite-v2.0.0';
 const SHELL = VERSION + '-shell';
 const BASE = self.registration.scope;
 const url = path => new URL(path, BASE).href;
-const ASSETS = ['index.html','manifest.webmanifest','favicon.svg','favicon.ico','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const ASSETS = ['index.html','schools.js','manifest.webmanifest','favicon.svg','favicon.ico','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install', event => event.waitUntil((async()=>{
   const cache = await caches.open(SHELL);
   const home=await fetch(BASE,{cache:'no-store'});

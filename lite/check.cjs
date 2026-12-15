@@ -6,6 +6,7 @@ const read = p => fs.readFileSync(p,'utf8');
 const html = read('website/index.html');
 const scripts = text => [...text.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 function load(names, ctx={}) {
+  vm.runInNewContext(read('website/schools.js')+"\nconst sid='mon',S=schools.mon;",ctx);
   const code = names.map(n=>html.split('\n').find(l=>l.startsWith('function '+n+'('))).join('\n');
   vm.runInNewContext(code,ctx);
   return ctx;
@@ -78,7 +79,7 @@ test('language selection propagates both ways and survives reopening',()=>{
  const store=new Map(),noop=()=>{},element=()=>({dataset:{},setAttribute:noop,replaceChildren:noop,append:noop,querySelector:()=>element(),addEventListener(k,f){this[k]=f}})
  function open(file){
  const src=read('website/'+file+'.html'), parts=scripts(src),nodes={},get=k=>nodes[k]??=element(),doc={documentElement:{lang:'en',dataset:{}},getElementById:get,querySelector:get,querySelectorAll:()=>[],createElement:element,addEventListener:noop}
- const ctx={document:doc,window:{addEventListener:noop},navigator:{},matchMedia:()=>({matches:false,addEventListener:noop}),localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},$:get,effectiveTheme:()=> 'light'}
+ const ctx={labels:noop,document:doc,window:{addEventListener:noop},navigator:{},matchMedia:()=>({matches:false,addEventListener:noop}),localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},$:get,effectiveTheme:()=> 'light'}
  for(const k of 'update updateUnit updateExam updateRowLabels renderUnitList updateCatalogStatus renderSuggestions renderMyUnits refreshSettings refreshSearchLabels refreshImportStatus renderPwa'.split(' '))ctx[k]=noop
  vm.createContext(ctx)
  const run=s=>vm.runInContext(s,ctx)
@@ -154,4 +155,65 @@ test('compact numbers preserve significant decimals and blank entries',()=>{
 test('About distinguishes newer, older, current and malformed deployment versions',()=>{
  const c={};vm.runInNewContext(html.slice(html.indexOf('function newerVersion'),html.indexOf('Object.assign(translations.en,{about:'))+html.split('\n').find(l=>l.startsWith('function versionState')),c);
  for(const [v,state] of [['1.5.6','updateReady'],['1.5.5','latest'],['1.5.4','ahead'],[null,'failedCheck']])assert.equal(c.versionState(v,'1.5.5'),state);
+});
+
+const rules={};
+vm.runInNewContext(read('website/schools.js')+'\nglobalThis.profiles=schools;',rules);
+const {profiles,band,gpaCalc,plan}=rules;
+for(const [id,thresholds,grades,pair] of [
+ ['mon',[0,50,60,70,80],'N P C D HD',['HD','N',4.6/3]],
+ ['mel',[0,50,65,70,75,80],'N P H3 H2B H2A H1'],
+ ['syd',[0,50,65,75,85],'FA PS CR DI HD'],
+ ['nsw',[0,50,65,75,85],'FL PS CR DN HD'],
+ ['anu',[0,50,60,70,80],'N P CR D HD',['D','WN',2]],
+ ['uq',[],'',['7','N',11/3]],
+ ['uwa',[0,50,60,70,80],'N P CR D HD',['CR','P',13/3]],
+ ['ade',[0,50,65,75,85],'F P C D HD',['HD','WF',10/3]]
+])test(id+' grade boundaries, support and unequal credit weighting',()=>{
+ const s=profiles[id],g=grades.split(' ');
+ thresholds.forEach((v,i)=>{assert.equal(band(s,v),g[i]);if(i)assert.equal(band(s,v-.001),g[i-1])});
+ if(id==='uq')assert.equal(band(s,85),'—');
+ else {
+  assert.equal(plan(75*12,12,6,90,false),80);
+  assert.equal(plan(75*12,12,6,80,true),90);
+  assert.ok(plan(75*12,12,6,99,true)>100);
+ }
+ if(!pair){assert.equal(s[7],null);return}
+ const r=gpaCalc(id,[[pair[0],'6','term'],[pair[1],'12','past'],['skip','3','term']]);
+ assert.ok(Math.abs(r.current-pair[2])<1e-9);
+ assert.equal(r.term,s[7][pair[0]]);
+ assert.equal(gpaCalc(id,[[pair[0],'0','term']]),null);
+});
+test('Published Monash GPA and Malaysia conversion',()=>{
+ const r=gpaCalc('mon',[['C',6],['HD',12],['N',6],['HD',6],['HD',24],['WN',6],['P',6],['D',6],['HD',6]]);
+ assert.equal(r.weight,78);assert.equal(r.current.toFixed(3),'2.946');
+ assert.equal(gpaCalc('mon',[['D',6]],true).current,3.67);
+});
+test('Melbourne WAM and Adelaide transition with non-graded credit',()=>{
+ assert.equal(plan(76*12.5+67*12.5,25,37.5,81,false),77.2);
+ const a=gpaCalc('ade',[...['F','P','C','skip','WF'].map(x=>[x,4.5,'past','unisa']),...['HD','D','P','C'].map(x=>[x,6,'term','au'])]);
+ assert.equal(a.sum,198);assert.equal(a.weight,42);assert.equal(Math.floor(a.current*100)/100,4.71);
+ assert.equal(gpaCalc('ade',[['P',3,'past','uoa']]).sum,27);
+});
+test('Zero counts, blank does not, overscore is rejected',()=>{
+ const {unitSummary}=load(['validText','unitSummary']);
+ const rows=['0',''].map(score=>({weight:'50',score,max:'20'}));
+ assert.equal(unitSummary({rows}).w,50);
+ rows[0].score='21';assert.equal(unitSummary({rows}),null);
+});
+test('Catalogue metadata, links, unique codes and missing credits',{skip:!fs.existsSync('website/data/mon.json')},()=>{
+ for(const id of Object.keys(profiles)){
+  const {school,meta,list}=JSON.parse(read('website/data/'+id+'.json'));
+  assert.equal(school,id);assert.equal(meta.searchable,list.length);
+  assert.equal(new Set(list.map(x=>x.code)).size,list.length);
+  assert.equal(list.filter(x=>x.credits>0).length,meta.officialWithCredits);
+  assert.ok(list.every(x=>x.title.trim()&&x.code&&/^https:\/\/[\w.-]+\.edu(?:\.au)?\//.test(x.url)&&(x.credits>0||id==='mon'&&x.legacy)));
+ }
+});
+test('UniSA non-graded pass applies only while beneficial',()=>{
+ const low=gpaCalc('ade',[['F',6,'term','au'],['NGP',4.5,'past','unisa']]);
+ assert.equal(low.current,2.75);
+ assert.equal(rules.forecast(low,6,7,false),4.25);
+ assert.equal(rules.forecast(low,6,4.25,true),7);
+ assert.equal(gpaCalc('ade',[['HD',6,'term','au'],['NGP',4.5,'past','unisa']]).current,7);
 });

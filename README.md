@@ -2,26 +2,34 @@
   <img src="lite/website/icon-192.png" width="80" height="80" alt="">
   <h1>Grade Calculator</h1>
   <p><strong>Plan your WAM, track assessment marks and find the exam score you need.</strong></p>
-  <p>Lite 1.5.5 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
-  <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
+  <p>Group of Eight · 2.0.0 preview &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
+  <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Live site · 1.5.5 ↗</a></h3>
   <p><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#worked-example">Worked example</a> &nbsp; · &nbsp; <a href="#wam-planning">WAM planning</a> &nbsp; · &nbsp; <a href="#backups">Backups</a> &nbsp; · &nbsp; <a href="#development">Development</a></p>
 </div>
 
 ---
 
-Grade Calculator is a lightweight web app for students using Monash-style weighted average marks. Use it for a quick estimate or save your units and update them as marks come in. The calculator runs in your browser and can work offline after the first successful load and cache setup.
+**Preview branch.** [Rules and sources](lite/RULES.md) · [Coverage and validation](lite/VALIDATION.md) · [Run locally](#development)
+
+Grade Calculator estimates course marks, exam targets and academic averages for students at eight Australian universities. It runs in your browser without registration. The live site is separate from this preview. Do not upload the preview over a production deployment.
+
+**Open the preview** by serving the website directory as described below. The prepared review package includes a partial course index. The repository contains the collection tools. Public redistribution of the compiled indexes still needs review. The older Lite archive on the original branch belongs to the previous release.
 
 ## Quick start
 
+1. Search the university picker using a name or abbreviation. Select a card to save the choice. Switch in **Settings → Change university**. Each university has its own units, assessments, planner and active page.
+2. Check **Settings → Calculation rules** and **Course database**. Verify your assessment rules and course credits in the handbook. No result here can override a hurdle or progression decision.
+3. Enter a code or title under **My units**. Partial matches appear after exact and prefix matches. Select a result or type a custom name. Confirm actual credits, especially for a legacy title. The year and teaching period are optional as a pair. Save to return to the list.
+4. Select a saved unit to open the calculator. Use the per-unit target slider to see the average needed across all remaining work. Zero counts as a result. Leave missing marks blank.
+
+
 | What do you want to know? | Open | What to enter |
 | :--- | :--- | :--- |
-| Can I reach my target WAM next semester? | **Calculators → WAM** | Current WAM, completed and planned units by level, then your target WAM |
+| Can I reach my target WAM next semester? | **Calculators → WAM** | Current WAM, completed and planned eligible load, then your target WAM |
 | How am I doing in a unit? | **My units → New unit**, then **Unit Grade** | Each assessment's weight, mark and maximum mark |
 | What do I need on the exam? | **Calculators → Final Exam** | Coursework average, coursework weight, exam weight and target grade |
 
 **Language and appearance.** English is the default. Use the language button at the top of the app or **Settings → Language** to switch between English and Chinese. The choice applies across the calculators, unit list and settings. Choose **System**, **Light** or **Dark** under **Appearance**.
-
-**Using Lite as an app.** Open the [website](https://unrivaled-biscotti-cce74a.netlify.app/) directly. If your browser offers an install icon in the address bar, you can use it to open Lite in its own window. The same calculator works in a regular tab. The older DMG and EXE files in GitHub Releases belong to the desktop edition.
 
 **Try a different score.** Drag any of the three WAM sliders or the three Final Exam sliders. Sliders move in 0.1-point increments. Type a value for precision up to three decimal places. Editing the exam mark shows the predicted unit grade. Editing the unit grade or selecting a grade preset returns to the required exam mark.
 
@@ -64,7 +72,9 @@ Import works best when all coursework has been graded and only the final exam re
 
 ## WAM planning
 
-The WAM calculator uses the counts you enter. It does not automatically include every unit saved in **My units**. Include only units that count towards your official WAM.
+Use the published cumulative average and the eligible load behind it. With no prior load, enter zero for both current average and completed load. For universities other than Monash, use total credits in the indicated unit. Select the same cohort and course scope as the original calculation. UQ has no WAM tile.
+
+**Monash example.** The WAM calculator uses the counts you enter. It does not automatically include every unit saved in **My units**. Include only units that count towards your official WAM.
 
 | Unit level | Weight per 6 credit points | Example |
 | :--- | ---: | :--- |
@@ -95,6 +105,14 @@ The reverse calculation requires a positive planned weight. A required average a
 
 </details>
 
+## GPA planning
+
+Open the GPA section under **Calculators** if available. Enter one row per counted attempt, its final grade and actual credits. Use **Previous** for earlier terms and **This term** for the term subtotal. Both groups count toward the cumulative result. Exclude pending results. Avoid double counting transferred study. There is no automatic import of unfinished unit predictions.
+
+Choose Australian GPA or Malaysian CGPA for Monash. For Adelaide transitions, choose the original university and enter credits in the original system. For example, enter 4.5 for a standard UniSA course. For future work enter Adelaide University units.
+
+Enter future load and a predicted GPA to see the resulting cumulative GPA. Edit the target to solve for the required average. This is a continuous bound. A single course can only earn a listed grade. For example, a required 5.2 on a scale with adjacent grades 5 and 6 means a single future course needs at least 6. There is no unique conversion to a percentage.
+
 ## Version and privacy
 
 Open **Settings → About** for the installed version, release date, GitHub repository, feedback and privacy information. **Check for updates** compares this copy with the version deployed to the same website. Changes in GitHub become available after deployment.
@@ -106,8 +124,8 @@ Scores display up to three decimal places. For example, 76.500 appears as 76.5 a
 Grades and preferences are stored locally. A different browser, profile, device or standalone app may have separate storage. There is no account-based sync.
 
 1. On the original device, open **Settings → Data & storage → Export backup** and select **Export**.
-2. Keep the JSON file somewhere private. It can contain marks, unit names, calculator inputs, preferences and a cached catalogue.
-3. On the destination, export any records you want to keep before continuing.
+2. Keep the JSON file somewhere private. It can contain marks, unit names, calculator inputs, preferences and any imported CSV catalogue.
+3. On the destination, choose the same university and export any records you want to keep before continuing.
 4. Select **Restore backup → Import**, choose the JSON file and confirm. Reopen a saved unit to check the marks.
 
 > [!WARNING]
@@ -125,7 +143,7 @@ The average covers graded work only. Points earned measure its contribution to t
 <details>
 <summary>Why is the unit catalogue unavailable?</summary>
 
-The optional [unit catalogue](https://github.com/monashcoding/TheBetterHandbookAPI) needs a connection for a fresh download. Try **Reload**, import a catalogue CSV or type a custom unit name. A CSV contains catalogue entries. Use a JSON backup to restore your marks.
+The prepared preview uses one local JSON file per university. Some catalogues are incomplete or unavailable. CSV headers are code, title and optionally credits and level. Try **Reload**, import a catalogue CSV or type a custom unit name. A CSV contains catalogue entries. Use a JSON backup to restore your marks.
 
 </details>
 
@@ -138,45 +156,15 @@ Open the live site online, close older calculator tabs and reopen the app. Check
 
 ## Development
 
-The current Lite source is in [lite/website](lite/website). It uses HTML, CSS and JavaScript without a build step. The root Electron project and its desktop workflow are retained for the earlier edition.
-
-<details>
-<summary>Run Lite locally and test it</summary>
-
-From the repository root, use Node.js 24 for tests and Python 3 for a local static server.
+Download the source ZIP from **Code → Download ZIP** on the preview branch and extract it, or extract the prepared source archive. From the directory containing this README, run the following commands with Python 3.10+ and Node 20+.
 
 ```sh
 cd lite
-node --test check.cjs
-python3 -m http.server 8080 --bind 127.0.0.1 --directory website
+python -m http.server 8000 --bind 127.0.0.1 --directory website
 ```
 
-Open [localhost:8080](http://localhost:8080/). The static server does not apply Netlify proxy rules. Test offline behaviour after the service worker has activated.
+Open [localhost](http://127.0.0.1:8000/). A new origin starts with empty records. To test a migration, use a private copy of a backup. Never commit backups, marks, sessions or credentials.
 
-| File | Responsibility |
-| :--- | :--- |
-| [index.html](lite/website/index.html) | Calculators, bilingual interface, unit records and backups |
-| [manifest.webmanifest](lite/website/manifest.webmanifest) | App name, icons and standalone window settings |
-| [sw.js](lite/website/sw.js) | Offline cache and version updates |
-| [_headers](lite/website/_headers) | Netlify response headers |
-| [_redirects](lite/website/_redirects) | Catalogue proxy and redirects from former download pages |
-| [check.cjs](lite/check.cjs) | Calculation, language, backup and offline asset tests |
+The standalone web ZIP contains the contents of the website directory at its root. Serve it from an isolated test origin. No compilation or dependency install is required for the website. For tests and refreshing data see [Validation](lite/VALIDATION.md).
 
-</details>
-
-<details>
-<summary>Deploy the Lite website to Netlify</summary>
-
-Publish only the contents of **lite/website**. For a manual upload, run the following from the repository root on macOS or Linux.
-
-```sh
-(cd lite/website && zip -r ../../Grade-Calculator-Lite.zip .)
-```
-
-Check that index.html, the manifest, icons, sw.js, _headers and _redirects are at the archive root. Upload the archive to the existing Netlify project. For each deployment, increment the version in version.json, the HTML version meta tag and sw.js together. Online navigation requests the current deployed homepage. Open windows check for updates every minute while visible and when brought back online or into focus. Reloads wait for editing to finish. Offline navigation uses the last cached copy. Verify the production URL, both languages, a sample calculation and offline reopening.
-
-</details>
-
----
-
-Independent student project. Grade Calculator is unaffiliated with Monash University. Check your official course rules, assessment hurdles and transcript for academic decisions.
+This is an independent project with no endorsement from the universities.
