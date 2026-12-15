@@ -20,7 +20,7 @@ function gpaCalc(id,rows,my=false){
   const old=id==='ade'&&['uoa','unisa'].includes(origin);
   if(old&&g==='WF')continue;
   const conditional=old&&origin==='unisa'&&g==='NGP';
-  if((!conditional&&!Object.hasOwn(scale,g))||!(+c>0&&+c<=10000)||Math.abs(c*1000-Math.round(c*1000))>1e-6)return null;
+  if((!conditional&&!Object.hasOwn(scale,g))||!creditOK(id,c,'row',origin))return null;
   const w=+c*(old?(origin==='uoa'?2:4/3):1),v=w*(old&&g==='P'?4.5:scale[g]);
   if(conditional){ngp+=w;continue}
   sum+=v;weight+=w;if(period==='term'){sem+=v;load+=w}
@@ -36,4 +36,26 @@ function forecast(state,future,score,reverse){
  if(!state.ngp)return plain;
  const adjusted=plan(state.sum+4*state.ngp,state.weight+state.ngp,future,score,reverse);
  return reverse?Math.min(plain,adjusted):Math.max(plain,adjusted);
+}
+
+// Input grids for supported study loads. These are not enrolment limits.
+function creditStep(id,kind,origin){
+ if(id==='ade'&&kind==='row'&&origin==='unisa')return 0.25;
+ if(id==='ade'&&kind==='row'&&origin==='uoa')return 0.5;
+ if(id==='mon')return kind==='wam'?1:6;
+ return {mel:6.25,uwa:6,uq:0.2,nsw:1,syd:1,anu:1,ade:1}[id];
+}
+function creditOK(id,raw,kind,origin){
+ const str=String(raw).trim();
+ if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(str)||/\.\d{2}.*[1-9]/.test(str))return false;
+ const n=Number(str);
+ if(n>10000||n<0||(!n&&kind!=='wam'&&kind!=='unit'))return false;
+ if(id==='uq'){
+  if(Number.isInteger(n))return true;
+  if(kind!=='future')return n===3.2;
+  // A total can contain whole units and several 3.2-unit courses.
+  const tenths=Math.round(n*10);
+  return tenths/10===n && tenths%2===0 && tenths>=32*((tenths%10)/2);
+ }
+ return Number.isInteger(n/creditStep(id,kind,origin));
 }

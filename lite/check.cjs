@@ -22,7 +22,7 @@ test('parse the calculator and check offline assets',()=>{
 });
 test('weighted WAM, reverse target and invalid mark',()=>{
   const field=n=>({value:String(n),get valueAsNumber(){return Number(this.value)},setAttribute(){}});
-  const ctx=load(['valid','format'],{syncRanges(){},base:[60,1,0,0,1].map(field),nextScore:field(90),target:field(0),message(){},hint:{},scoreHint:{},tr:k=>k});
+  const ctx=load(['valid','format'],{creditText:x=>x,$:()=>({}),showCredit:e=>!ctx.creditOK("mon",e.value,"wam"),syncRanges(){},base:[60,1,0,0,1].map(field),nextScore:field(90),target:field(0),message(){},hint:{},scoreHint:{},tr:k=>k});
   vm.runInNewContext(html.slice(html.indexOf('function update(){'),html.indexOf('base.forEach(el=>el.addEventListener')),ctx);
   ctx.driver=ctx.nextScore; ctx.update(); assert.equal(ctx.target.value,'80');
   ctx.driver=ctx.target; ctx.target.value='70';ctx.update();assert.equal(ctx.nextScore.value,'75');
@@ -85,7 +85,7 @@ test('language selection propagates both ways and survives reopening',()=>{
  const run=s=>vm.runInContext(s,ctx)
  run(parts[0])
  if(file==='index'){
- run(src.split('\n').filter(l=>/^(const translations=|Object.assign\(translations\.|let language=|const tr=|function savePreference|function setLanguage|\$\('language'\).addEventListener)/.test(l)).join('\n'))
+ run(src.split('\n').filter(l=>/^(const hantWords=|const hant=|const L=|const locales=|const nextLocale=|const translations=|Object.assign\(translations\.|let language=|const tr=|function savePreference|function setLanguage|\$\('language'\).addEventListener)/.test(l)).join('\n'))
  run('setLanguage(language)')
  }else run(parts[1])
  run(parts.at(-1))
@@ -94,6 +94,7 @@ test('language selection propagates both ways and survives reopening',()=>{
  const a=open('index'),b=open('index')
  assert.equal(a.language(),'en');assert.equal(b.language(),'en')
  a.toggle();b.sync();assert.equal(b.language(),'zh-CN');assert.equal(open('index').language(),'zh-CN')
+ b.toggle();a.sync();assert.equal(a.language(),'zh-Hant');assert.equal(open('index').language(),'zh-Hant')
  b.toggle();a.sync();assert.equal(a.language(),'en');assert.equal(open('index').language(),'en')
 })
 
@@ -206,8 +207,8 @@ test('Catalogue metadata, links, unique codes and missing credits',{skip:!fs.exi
   const {school,meta,list}=JSON.parse(read('website/data/'+id+'.json'));
   assert.equal(school,id);assert.equal(meta.searchable,list.length);
   assert.equal(new Set(list.map(x=>x.code)).size,list.length);
-  assert.equal(list.filter(x=>x.credits>0).length,meta.officialWithCredits);
-  assert.ok(list.every(x=>x.title.trim()&&x.code&&/^https:\/\/[\w.-]+\.edu(?:\.au)?\//.test(x.url)&&(x.credits>0||id==='mon'&&x.legacy)));
+  assert.equal(list.filter(x=>Number.isFinite(x.credits)).length,meta.officialWithCredits);
+  assert.ok(list.every(x=>x.title.trim()&&x.code&&/^https:\/\/[\w.-]+\.edu(?:\.au)?\//.test(x.url)&&(x.credits>0||x.credits===0&&id==='uwa'&&x.code==='LAWS5160'||id==='mon'&&x.legacy)));
  }
 });
 test('UniSA non-graded pass applies only while beneficial',()=>{
@@ -216,4 +217,19 @@ test('UniSA non-graded pass applies only while beneficial',()=>{
  assert.equal(rules.forecast(low,6,7,false),4.25);
  assert.equal(rules.forecast(low,6,4.25,true),7);
  assert.equal(gpaCalc('ade',[['HD',6,'term','au'],['NGP',4.5,'past','unisa']]).current,7);
+});
+
+test('School-specific course and load grids',()=>{
+ const {creditOK,gpaCalc}=load([]);
+ for(const [id,n] of Object.entries({mon:6,mel:6.25,syd:2,nsw:3,anu:3,uq:3.2,uwa:6,ade:4})){
+  for(const k of ['row','unit','future','wam']){
+   for(const bad of ['0.03','1e2','-1','1.001','10001','NaN',''])assert.equal(creditOK(id,bad,k),false);
+   assert(creditOK(id,k==='wam'&&id==='mon'?1:n,k));
+  }
+ }
+ assert(!creditOK('mel',6,'wam'));assert(creditOK('mel',18.75,'wam'));
+ assert(creditOK('mon',0,'wam'));assert(!creditOK('mon',0.5,'wam'));
+ assert(!creditOK('uq',0.2,'future'));assert(creditOK('uq',6.4,'future'));
+ assert(creditOK('ade',4.5,'row','unisa'));assert(!creditOK('ade',4.5,'row','au'));
+ assert.equal(gpaCalc('uq',[['6','0.03','term','au']]),null);
 });
