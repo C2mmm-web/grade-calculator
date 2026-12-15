@@ -72,3 +72,15 @@ test('My Units backup validation and duplicate IDs',()=>{
   assert.equal(ctx.validBackup(b),true);
   b.data.units.push(unit);assert.equal(ctx.validBackup(b),false);
 });
+
+test('English interface and documentation', () => {
+  for (const path of ['README.md','README.txt','website/index.html','website/download.html','website/pwa.html']) {
+    const source = read(path);
+    assert.doesNotMatch(source, /\p{Script=Han}/u, path);
+    if (path.endsWith('.html')) {
+      assert.match(source, /<html lang=["']en["']/);
+      assert.doesNotMatch(source, /id=["'](?:language|lang|settingLang)["']/);
+      scripts(source).forEach(code => new vm.Script(code));
+    }
+  }
+});
