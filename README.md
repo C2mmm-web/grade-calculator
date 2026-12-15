@@ -2,7 +2,7 @@
   <img src="lite/website/icon-192.png" width="80" height="80" alt="">
   <h1>Grade Calculator</h1>
   <p><strong>Plan your WAM, track assessment marks and find the exam score you need.</strong></p>
-  <p>Lite 1.5.1 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
+  <p>Lite 1.5.2 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
   <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
   <p><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#worked-example">Worked example</a> &nbsp; · &nbsp; <a href="#wam-planning">WAM planning</a> &nbsp; · &nbsp; <a href="#backups">Backups</a> &nbsp; · &nbsp; <a href="#development">Development</a></p>
 </div>
@@ -22,6 +22,8 @@ Grade Calculator is a lightweight web app for students using Monash-style weight
 **Language and appearance.** English is the default. Use the language button at the top of the app or **Settings → Language** to switch between English and Chinese. The choice applies across the calculators, unit list and settings. Choose **System**, **Light** or **Dark** under **Appearance**.
 
 **Using Lite as an app.** Open the [website](https://unrivaled-biscotti-cce74a.netlify.app/) directly. If your browser offers an install icon in the address bar, you can use it to open Lite in its own window. The same calculator works in a regular tab. The older DMG and EXE files in GitHub Releases belong to the desktop edition.
+
+**Try a different score.** Drag any of the three WAM sliders or the three Final Exam sliders. Sliders move in 0.1-point increments. Type a value for precision up to three decimal places. Editing the exam mark shows the predicted unit grade. Editing the unit grade or selecting a grade preset returns to the required exam mark.
 
 ## Worked example
 

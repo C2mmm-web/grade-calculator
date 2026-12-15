@@ -21,7 +21,7 @@ test('parse the calculator and check offline assets',()=>{
 });
 test('weighted WAM, reverse target and invalid mark',()=>{
   const field=n=>({value:String(n),get valueAsNumber(){return Number(this.value)},setAttribute(){}});
-  const ctx=load(['valid','format'],{base:[60,1,0,0,1].map(field),nextScore:field(90),target:field(0),message(){},hint:{},scoreHint:{},tr:k=>k});
+  const ctx=load(['valid','format'],{syncRanges(){},base:[60,1,0,0,1].map(field),nextScore:field(90),target:field(0),message(){},hint:{},scoreHint:{},tr:k=>k});
   vm.runInNewContext(html.slice(html.indexOf('function update(){'),html.indexOf('base.forEach(el=>el.addEventListener')),ctx);
   ctx.driver=ctx.nextScore; ctx.update(); assert.equal(ctx.target.value,'80.000');
   ctx.driver=ctx.target; ctx.target.value='70';ctx.update();assert.equal(ctx.nextScore.value,'75.000');
@@ -42,16 +42,28 @@ test('catalog import and search',()=>{
   assert.equal(ctx.matchUnits('abc 12')[0].title,'Math, test');
   assert.throws(()=>ctx.parseCSV('bad header'));
 });
-test('exam target and incorrect weights',()=>{
-  const els={examTarget:{value:'80'},examGrade:{},examHint:{},examResult:{classList:{remove(){},add(){}}}};
-  const ctx=load(['valid','validText','gradeFor','format','updateExam'],{
-    document:{querySelectorAll:()=>[]},$:id=>els[id],examImport:null,tr:k=>k,
-    message:(el,text)=>el.textContent=text,
-    examFields:[70,60,40,80].map(n=>({value:String(n),valueAsNumber:n,setAttribute(){}}))
-  });
-  ctx.updateExam();assert.equal(els.examResult.textContent,'95.000');
-  ctx.examFields[1].valueAsNumber=61;ctx.updateExam();
-  assert.equal(els.examHint.textContent,'examWeightError');
+test('six sliders with bidirectional exam calculations and weight validation',()=>{
+ const field=value=>({value:String(value),get valueAsNumber(){return Number(this.value)},style:{},classList:{remove(){}},after(r){this.range=r},setAttribute(){},addEventListener(k,fn){this[k]=fn},dispatchEvent(e){this[e.type]?.()}});
+ const ids=['otherScore','otherWeight','examWeight','examTarget'], els={};
+ ids.forEach((id,i)=>els[id]=field([70,60,40,80][i]));
+ const get=id=>els[id]??=field(0);
+ const ctx=load(['valid','validText','gradeFor','format'],{
+   document:{querySelectorAll:()=>[],querySelector:get,createElement:()=>field(0)},$:get,examImport:null,tr:k=>k,translations:{en:{},zh:{}},Event,saveAll(){},
+   message:(el,text)=>el.textContent=text,examFields:ids.map(get)
+ });
+ vm.runInNewContext(html.slice(html.indexOf('let simulate='),html.lastIndexOf("for(const k of ['wam','unit','exam']){$('tab-")),ctx);
+ assert.equal(vm.runInNewContext('ranges.size',ctx),6);
+ ctx.updateExam();assert.equal(els.examResult.value,'95.000');
+ els.otherWeight.value='61';ctx.updateExam();assert.equal(els.examHint.textContent,'examWeightError');
+ const set=(id,v)=>get(id).value=String(v);
+ set('otherScore',80);set('otherWeight',50);set('examWeight',50);
+ ctx.updateExam();assert.equal(els.examResult.value,'80.000');
+ els.examResult.range.value='90';els.examResult.range.input();
+ assert.equal(els.examTarget.value,'85.000');
+ set('examResult',72.124);els.examResult.input();assert.equal(els.examTarget.value,'76.062');
+ set('examTarget',70);els.examTarget.input();ctx.updateExam();assert.equal(els.examResult.value,'60.000');
+ set('examTarget',99);ctx.updateExam();assert.equal(els.examHint.textContent,'examImpossible');
+ set('examWeight',0);set('otherWeight',100);set('examResult',90);els.examResult.input();assert.equal(els.examTarget.value,'80.000');
 });
 test('My Units backup validation and duplicate IDs',()=>{
   const ctx=load(['validBackup','validYear','validTerm'],{wamFields:[{id:'current'}],examFields:[]});
