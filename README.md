@@ -4,7 +4,7 @@ Grade Calculator helps students plan a semester, track assessment marks and find
 
 This is an independent student project with an English interface. It has no university login or automatic transcript import. Use your official results and unit guides to check which units count, how marks are rounded and whether any hurdle requirements apply.
 
-[Open the web app](https://unrivaled-biscotti-cce74a.netlify.app/) · [Download desktop builds](https://github.com/C2mmm-web/grade-calculator/releases) · [Check build progress](https://github.com/C2mmm-web/grade-calculator/actions/workflows/build.yml)
+[Open the web app](https://unrivaled-biscotti-cce74a.netlify.app/) · [Desktop download guide](#download-the-desktop-app) · [Check build progress](https://github.com/C2mmm-web/grade-calculator/actions)
 
 The hosted site is deployed separately and may be older than the source on this branch.
 
@@ -19,6 +19,8 @@ The hosted site is deployed separately and may be older than the source on this 
 **Before switching devices, browsers or editions, export a backup.** Each installation can have its own local data. There is no account-based sync.
 
 ## Download the desktop app
+
+Only published builds are available for download. If GitHub says there are no releases, use the web app until a build passes all checks. In the repository, choose **Actions** to view build results or **Releases** to find installers.
 
 1. Open [Releases](https://github.com/C2mmm-web/grade-calculator/releases). Test builds are marked **Pre-release**. Read the release notes and choose the build you want.
 2. Expand **Assets** under that release. Choose exactly one installer from the table below. The source code archives contain project files. The Netlify archive is for website deployment.

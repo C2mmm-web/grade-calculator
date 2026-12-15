@@ -56,7 +56,8 @@ jobs:
         run: |
           hdiutil verify "dist/${{ matrix.file }}"
           binary=$(find dist -path '*/Grade Calculator.app/Contents/MacOS/Grade Calculator' -print -quit)
-          lipo -verify_arch "${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}" "$binary"
+          test -n "$binary"
+          lipo "$binary" -verify_arch "${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}"
           codesign --verify --deep --strict "${binary%/Contents/MacOS/*}"
       - if: runner.os == 'Windows'
         shell: pwsh
