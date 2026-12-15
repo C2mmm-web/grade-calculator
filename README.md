@@ -3,12 +3,14 @@
   <h1>Grade Calculator</h1>
   <p>Track assessment marks, work out the exam score you need and plan your WAM or GPA.</p>
   <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
-  <p>Eight Australian universities · English and Simplified Chinese · No account or download required</p>
+  <p>Eight Australian universities · English, Simplified Chinese and Traditional Chinese · No account or download required</p>
 </div>
 
 ## Start here
 
-Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, tablet or computer. Search for your university by name or abbreviation and select its card. The app remembers your choice. English is the default. Use the language switch to change to Simplified Chinese.
+Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, tablet or computer. Search for your university by name or abbreviation and select its card. The app remembers your choice.
+
+**Languages** · Version 2.0.3 supports three languages. Tap the language button at the top right to cycle through **English → Simplified Chinese → Traditional Chinese**. You can also tap **Settings → Language**. The app remembers your choice across universities.
 
 | I want to… | Where to go |
 | :--- | :--- |
@@ -159,7 +161,7 @@ In **Settings → Data & storage**, open **Course database** to check the select
 
 ## Project information
 
-**Live website 2.0.2** · Check **Settings → About** for your version. The default branch still contains Monash Lite 1.5.5. The [eight-university source](https://github.com/C2mmm-web/grade-calculator/tree/go8-preview/lite) is a development snapshot without bundled course indexes.
+**Web build 2.0.3** · Check **Settings → About** for your version. The `main` branch still contains Monash Lite 1.5.5. The [eight-university source](https://github.com/C2mmm-web/grade-calculator/tree/go8-preview/lite) is a development snapshot without bundled course indexes.
 
 [Report an issue](https://github.com/C2mmm-web/grade-calculator/issues) · [Developer notes](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/VALIDATION.md)
 
