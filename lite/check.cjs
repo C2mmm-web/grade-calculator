@@ -131,3 +131,15 @@ test('release markers agree and version comparisons are numeric',()=>{
  assert.ok(ctx.newerVersion('1.5.10','1.5.9'));
  for(const v of [version,'1.5.2','broken'])assert.equal(ctx.newerVersion(v,version),false);
 });
+
+test('My units deletes by ID, respects cancellation and preserves the active marks',()=>{
+ const a={id:'a',name:'FIT',rows:[{score:'80'}]},b={id:'b',name:'FIT',rows:[{score:'90'}]};
+ let accepted=false,saves=0;
+ const noop=()=>{};
+ const ctx={units:[a,b],activeId:'b',rows:b.rows,confirm:text=>{assert.match(text,/FIT/);return accepted},tr:k=>k,termLabel:u=>u.id,blankRows:()=>[],hideSuggestions:noop,renderUnitList:noop,renderRows:noop,updateUnit:noop,renderMyUnits:noop,saveAll:()=>saves++};
+ vm.runInNewContext(html.slice(html.indexOf('function removeSavedUnit'),html.indexOf("$('deleteUnit').addEventListener"))+'\n'+html.split('\n').find(l=>l.startsWith('function activeUnit(')),ctx);
+ ctx.removeSavedUnit('a');assert.equal(ctx.units.length,2);assert.equal(saves,0);
+ accepted=true;ctx.removeSavedUnit('a');assert.equal(ctx.activeId,'b');assert.equal(ctx.rows,b.rows);
+ ctx.units.push(a);ctx.removeSavedUnit('b');assert.equal(ctx.activeId,'a');assert.equal(ctx.rows,a.rows);
+ ctx.removeSavedUnit('a');assert.equal(ctx.units[0].name,'');assert.equal(ctx.rows.length,0);assert.equal(saves,3);
+});

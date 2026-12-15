@@ -2,7 +2,7 @@
   <img src="lite/website/icon-192.png" width="80" height="80" alt="">
   <h1>Grade Calculator</h1>
   <p><strong>Plan your WAM, track assessment marks and find the exam score you need.</strong></p>
-  <p>Lite 1.5.3 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
+  <p>Lite 1.5.4 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
   <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
   <p><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#worked-example">Worked example</a> &nbsp; · &nbsp; <a href="#wam-planning">WAM planning</a> &nbsp; · &nbsp; <a href="#backups">Backups</a> &nbsp; · &nbsp; <a href="#development">Development</a></p>
 </div>
@@ -32,6 +32,8 @@ Suppose you want **70 overall** and your final exam is worth half the unit. You 
 ### 1. Save the unit
 
 Open **My units**, choose **New unit**, then search by unit code or title. You can also type a custom name. Add a year and semester if you take similarly named units in different terms. Select **Add to My Units** and open the unit in **Unit Grade**.
+
+To remove a unit, select **Delete** beside **Edit** in **My units**. Check the name and teaching period before confirming. This also removes its assessment marks.
 
 ### 2. Record your marks
 
