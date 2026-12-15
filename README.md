@@ -25,6 +25,8 @@ Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, t
 
 ## Choose the right calculator
 
+**Switch universities in Settings → Change university.** Each university keeps its own units, marks and calculator inputs. Switch back to pick up where you left off.
+
 Every university has **Unit Grade** and **Final Exam**. Available planners include weighted average mark (WAM) and grade point average (GPA).
 
 | University | WAM | GPA scale | What to enter |
@@ -35,10 +37,12 @@ Every university has **Unit Grade** and **Final Exam**. Available planners inclu
 | Australian National University | Yes | 7 | Use course units and final grades. For GPA, distinguish a withdrawn fail (WN) from a withdrawal without failure (WD). |
 | Monash University | Yes | 4 | Split WAM inputs by level. First-year undergraduate units carry half weight. Select Australian GPA or Malaysian CGPA for grade points. |
 | The University of Queensland | N/A | 7 | Enter published grades and unit values. Use the course profile for percentage targets. |
-| The University of Western Australia | Estimate | 7, estimate | Use actual credit points. Both estimates rely on a historical grading key. Confirm the rules for your cohort. |
+| The University of Western Australia | Yes | 7 | Weight marks and grade points by eligible credit points. Check special grades and course-specific exclusions with [UWA](https://www.uwa.edu.au/students/your-studies/exams-assessments-and-results/results-and-progressions). |
 | Adelaide University | Yes | 7 | For transition GPA, select the original institution and enter original units. For WAM, enter converted Adelaide University units. |
 
-**N/A** means the app does not offer that planner. See [calculation rules and university sources](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/RULES.md) for exclusions, grade thresholds and exceptions.
+The table shows which planners are available and the maximum GPA. **N/A** means the app does not offer that planner. See [calculation rules and university sources](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/RULES.md) for exclusions, grade thresholds and exceptions.
+
+**UWA** · The standard formulas and grade values match [UWA India’s published guidance](https://india.uwa.edu.au/current-students/assessment/results-and-progression). Applicability to every Australian program and cohort remains unverified.
 
 ## My Units
 
