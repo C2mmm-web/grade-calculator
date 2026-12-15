@@ -6,6 +6,8 @@
   <p>Eight Australian universities · English, Simplified Chinese and Traditional Chinese · No account or download required</p>
 </div>
 
+[iPhone and iPad](#iphone-and-ipad) · [Android](#android) · [Mac and Windows](#mac-and-windows)
+
 ## Start here
 
 Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, tablet or computer. Search for your university by name or abbreviation and select its card. The app remembers your choice.
@@ -24,6 +26,42 @@ Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, t
 | Switch universities, move records or check for updates | [Settings and backups](#settings-and-backups) |
 
 **For a quick calculation**, open **Calculators** and choose a tool. You can use Final Exam, WAM or GPA without creating a unit. To keep an assessment history, start in **My Units**.
+
+## Install or add a shortcut
+
+You can use [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) in your browser or add an icon for one-tap access. No app store, installer or GitHub download is required. Open the calculator link in the browser you want to use before following the steps below.
+
+> **Already tracking grades?** Export each university's data first in **Settings → Data & storage → Export backup → Export**. A web app may use separate storage. If your units are missing, select the same university and import the backup. Restoring replaces that university's records in the destination.
+
+### iPhone and iPad
+
+**Safari**
+
+1. Open [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) in Safari and tap **Share**. If the button is hidden, tap **More (…)** first.
+2. Scroll down and tap **Add to Home Screen**. If it is missing, tap **Edit Actions** and add it.
+3. Turn on **Open as Web App** if available, then tap **Add**.
+4. Tap the Grade Calculator icon on your Home Screen to launch it.
+
+**Chrome** · Tap **Share** beside the address bar, choose **Add to Home Screen**, then tap **Add**.
+
+### Android
+
+**Chrome**
+
+1. Open [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) and tap **⋮** beside the address bar.
+2. Choose **Install and create shortcut** or **Add to Home screen**, depending on your Chrome version.
+3. Tap **Install** and confirm. If you only see **Create shortcut**, choose it and tap **Add**. A shortcut may open in a browser tab.
+
+### Mac and Windows
+
+| Browser | How to install |
+| :--- | :--- |
+| **Safari** on macOS Sonoma 14 or later | In the Mac menu bar, choose **File → Add to Dock**. Confirm the name and click **Add**. |
+| **Chrome** on Mac or Windows | Click the **Install** icon at the right of the address bar. If it is hidden, choose **⋮ → Cast, save, and share → Install page as app**. Click **Install**. |
+| **Edge** on Mac or Windows | Choose **… → More tools → Apps → Install this site as an app**. Confirm with **Install**. |
+| **Firefox** on Windows | Click the **Web apps** button in the address bar and follow the prompt to pin the site. Requires Firefox 143 or later, or 150 or later for the Microsoft Store edition. |
+
+**Keep the icon handy** · With the app open, right-click its icon. On Mac, choose **Options → Keep in Dock**. On Windows, choose **Pin to taskbar**. Firefox on Mac can open the site in a tab. Use Safari, Chrome or Edge for a separate app window.
 
 ## Choose the right calculator
 
