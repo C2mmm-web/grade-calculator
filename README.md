@@ -1,169 +1,172 @@
-# Grade Calculator
+<div align="center">
+  <img src="lite/website/icon-192.png" width="80" height="80" alt="">
+  <h1>Grade Calculator</h1>
+  <p><strong>Plan your WAM, track assessment marks and find the exam score you need.</strong></p>
+  <p>Lite 1.5.1 &nbsp; · &nbsp; English and Chinese &nbsp; · &nbsp; No account required</p>
+  <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
+  <p><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#worked-example">Worked example</a> &nbsp; · &nbsp; <a href="#wam-planning">WAM planning</a> &nbsp; · &nbsp; <a href="#backups">Backups</a> &nbsp; · &nbsp; <a href="#development">Development</a></p>
+</div>
 
-Grade Calculator helps students plan a semester, track assessment marks and find out what they need on a final exam. It uses a Monash-style weighted average mark (WAM) model. You can try a different target without changing a saved assessment, or keep a separate assessment list for each unit.
+---
 
-This is an independent student project with an English interface. It has no university login or automatic transcript import. Use your official results and unit guides to check which units count, how marks are rounded and whether any hurdle requirements apply.
+Grade Calculator is a lightweight web app for students using Monash-style weighted average marks. Use it for a quick estimate or save your units and update them as marks come in. The calculator runs in your browser and can work offline after the first successful load and cache setup.
 
-[Open the web app](https://unrivaled-biscotti-cce74a.netlify.app/) · [Desktop download guide](#download-the-desktop-app) · [Check build progress](https://github.com/C2mmm-web/grade-calculator/actions)
+## Quick start
 
-The hosted site is deployed separately and may be older than the source on this branch.
+| What do you want to know? | Open | What to enter |
+| :--- | :--- | :--- |
+| Can I reach my target WAM next semester? | **Calculators → WAM** | Current WAM, completed and planned units by level, then your target WAM |
+| How am I doing in a unit? | **My units → New unit**, then **Unit Grade** | Each assessment's weight, mark and maximum mark |
+| What do I need on the exam? | **Calculators → Final Exam** | Coursework average, coursework weight, exam weight and target grade |
 
-## Choose how to use it
+**Language and appearance.** English is the default. Use the language button at the top of the app or **Settings → Language** to switch between English and Chinese. The choice applies across the calculators, unit list and settings. Choose **System**, **Light** or **Dark** under **Appearance**.
 
-| Option | Best for | Getting started |
-| --- | --- | --- |
-| Browser | Trying a calculation immediately | Open the web app in a regular browser window. |
-| Installed web app (PWA) | A home screen or desktop shortcut with offline access to cached pages | Visit the site online first, then follow the browser instructions below. |
-| Desktop app | A standalone window with a bundled calculator | Download a matching DMG or EXE from a published release. |
+**Using Lite as an app.** Open the [website](https://unrivaled-biscotti-cce74a.netlify.app/) directly. If your browser offers an install icon in the address bar, you can use it to open Lite in its own window. The same calculator works in a regular tab. The older DMG and EXE files in GitHub Releases belong to the desktop edition.
 
-**Before switching devices, browsers or editions, export a backup.** Each installation can have its own local data. There is no account-based sync.
+## Worked example
 
-## Download the desktop app
+Suppose you want **70 overall** and your final exam is worth half the unit. You have two marks so far.
 
-Only published builds are available for download. If GitHub says there are no releases, use the web app until a build passes all checks. In the repository, choose **Actions** to view build results or **Releases** to find installers.
+### 1. Save the unit
 
-1. Open [Releases](https://github.com/C2mmm-web/grade-calculator/releases). Test builds are marked **Pre-release**. Read the release notes and choose the build you want.
-2. Expand **Assets** under that release. Choose exactly one installer from the table below. The source code archives contain project files. The Netlify archive is for website deployment.
-3. Download **SHA256SUMS.txt** from the same release if you want to verify the file.
-4. If no release has the four installers, check [Actions](https://github.com/C2mmm-web/grade-calculator/actions). A queued or partially completed run does not guarantee a published release. You can use the web app while waiting.
+Open **My units**, choose **New unit**, then search by unit code or title. You can also type a custom name. Add a year and semester if you take similarly named units in different terms. Select **Add to My Units** and open the unit in **Unit Grade**.
 
-| Computer | How to identify it | Asset |
-| --- | --- | --- |
-| Mac with Apple silicon | Apple menu > About This Mac shows an Apple M-series chip | Grade-Calculator-Mac-arm64.dmg |
-| Intel Mac | About This Mac lists an Intel processor | Grade-Calculator-Mac-x64.dmg |
-| Windows with Intel or AMD | Settings > System > About > System type shows an x64-based processor | Grade-Calculator-Windows-x64.exe |
-| Windows on Arm | System type shows an ARM-based processor running 64-bit Windows | Grade-Calculator-Windows-arm64.exe |
+### 2. Record your marks
 
-### Verify a download
+| Assessment | Weight | Mark | Out of | Points earned |
+| :--- | ---: | ---: | ---: | ---: |
+| Quiz | 20% | 16 | 20 | 16 |
+| Report | 30% | 21 | 30 | 21 |
+| Final exam | 50% | Leave blank | 100 | Pending |
 
-Run the relevant command from the folder containing the installer. Substitute the exact filename if you chose another architecture.
+The quiz contributes 20 × 16 / 20 = 16 points. The report contributes 30 × 21 / 30 = 21 points.
 
-**macOS Terminal**
+| Result in Unit Grade | Value | Meaning |
+| :--- | ---: | :--- |
+| Graded weight | 50% | Half of the unit has been marked. |
+| Points earned | 37 | You have secured 37 points towards the final mark. |
+| Graded weighted average | 74% | You earned 37 of the 50 points available so far. |
 
-```sh
-shasum -a 256 Grade-Calculator-Mac-arm64.dmg
-```
+> [!TIP]
+> Leave an unreleased mark blank. Entering zero tells the calculator that the assessment has been graded and earned no points.
 
-**Windows PowerShell**
+### 3. Find the required exam score
 
-```powershell
-Get-FileHash .\Grade-Calculator-Windows-x64.exe -Algorithm SHA256
-```
+Open **Final Exam**, select the saved unit under **Import from My Units** and choose **Import**. In this example, the calculator brings in **74** as the non-exam average and **50** as its weight. Enter **50** for the exam weight and **70** for the target.
 
-Compare the entire hash with the line for that filename in SHA256SUMS.txt. Letter case is irrelevant. If the values differ, discard the download. A matching hash checks file integrity. It cannot establish the publisher's identity.
+You need 70 − 37 = 33 more points. The exam contributes up to 50 points, so you need **33 / 50 × 100 = 66%** on the exam.
 
-### Install and update
+Import works best when all coursework has been graded and only the final exam remains. Check that the two weights total 100%. If coursework marks change, import again. A separate exam hurdle can raise the minimum you actually need.
 
-**macOS**. Open the DMG, drag Grade Calculator to Applications, eject the mounted image and launch the app from Applications.
+## WAM planning
 
-**Windows**. Open the EXE, review the destination folder and complete the setup wizard. Start Grade Calculator from the Start menu or desktop shortcut.
+The WAM calculator uses the counts you enter. It does not automatically include every unit saved in **My units**. Include only units that count towards your official WAM.
 
-**Test build limitations**. macOS builds use ad hoc signing and lack Apple notarization. Windows builds are unsigned. If your system blocks installation, keep its protections enabled and use the browser version. A successful build does not establish compatibility with every device.
+| Unit level | Weight per 6 credit points | Example |
+| :--- | ---: | :--- |
+| Level 1 | 0.5 | Eight 6-credit units contribute a combined weight of 4. |
+| Level 2 or higher | 1.0 | Four 6-credit units contribute a combined weight of 4. |
 
-To update, export a backup, close the app and install the newer build for the same architecture. Confirm your saved units and marks before deleting the backup.
+Convert credit values proportionally. For a 12-credit Level 2 unit, enter **2** in the Level 2+ field. Apply the same rule to completed and planned units.
 
-## Install the web app
+- **Forecast your result.** Enter the next semester weighted average to calculate the final cumulative WAM.
+- **Set a target.** Edit the final cumulative WAM to calculate the next semester average you need.
 
-Open the [calculator](https://unrivaled-biscotti-cce74a.netlify.app/) online. Use the installation option in Settings if available, or use your browser menu.
+For a current WAM of **65** with the completed and planned weights above, the two periods count equally.
 
-- **iPhone or iPad**. In Safari, choose Share > Add to Home Screen and confirm.
-- **Android**. In Chrome, choose Install app or Add to Home screen.
-- **Mac**. In Safari on macOS 14 or later, choose File > Add to Dock.
+| If you enter | The calculator returns |
+| :--- | :--- |
+| Next semester average of 75 | Final WAM of **70** |
+| Target final WAM of 72 | Required next semester average of **79** |
 
-Open the installed app once while connected. Cached calculator pages can work offline. New catalogue downloads, updates and external links need a connection. Clearing site data can remove both cached files and saved marks.
+<details>
+<summary>How the calculation works</summary>
 
-## Use the calculators
+Let C be the combined weight of completed units and N the combined weight of planned units.
 
-### WAM planning
+- Projected WAM = (current WAM × C + next average × N) / (C + N)
+- Required next average = (target WAM × (C + N) − current WAM × C) / N
 
-Enter your current cumulative WAM, then count your completed and planned units separately. Include only units that count towards WAM. Each entry represents six credits. A 12-credit unit counts as two entries at its own level.
+The reverse calculation requires a positive planned weight. A required average above 100 means the target is unreachable with the planned workload. A rounded starting WAM can produce a small difference from an official result.
 
-The calculator assigns a weight of 0.5 to each Level 1 entry and 1 to each Level 2 or higher entry. For each period, add half the Level 1 count to the higher-level count.
+</details>
 
-- **Forecast**. Enter your expected weighted average for the next semester to see your projected cumulative WAM.
-- **Work backwards**. Edit the final cumulative WAM field to calculate the required next-semester average. The last field you edit controls the calculation.
+## Backups
 
-For example, eight completed Level 1 units have a total weight of 4. Four planned Level 2 units also have a weight of 4. Starting at 65 and averaging 75 next semester gives (65 × 4 + 75 × 4) / 8 = **70**. With the same unit counts, a target of 72 requires **79** next semester.
+Grades and preferences are stored locally. A different browser, profile, device or standalone app may have separate storage. There is no account-based sync.
 
-A result above 100 means the target is out of reach with the planned workload. With no planned units, the current WAM cannot change. A rounded starting WAM can introduce a small difference from an official calculation.
+1. On the original device, open **Settings → Data & storage → Export backup** and select **Export**.
+2. Keep the JSON file somewhere private. It can contain marks, unit names, calculator inputs, preferences and a cached catalogue.
+3. On the destination, export any records you want to keep before continuing.
+4. Select **Restore backup → Import**, choose the JSON file and confirm. Reopen a saved unit to check the marks.
 
-### My Units and Unit Grade
-
-1. Open **My Units** and add a unit. Search by code or name, or enter a custom name if the catalogue is unavailable.
-2. Optionally assign a year and semester to help organise your list.
-3. Select the unit in **Unit Grade**. Add a row for each assessment and enter its percentage weight, mark earned and maximum mark.
-4. Leave an unreleased mark blank. Enter zero only when the confirmed result is zero. Check that the complete assessment plan adds up to 100%.
-
-A quiz worth 20% scored at 16/20 contributes **16 percentage points**. A report worth 30% scored at 21/30 contributes **21 points**. Together you have earned 37 points out of the 50 available so far. Your average on graded work is **74%**. The remaining 50% is still ungraded.
-
-### Final Exam
-
-Enter the average on non-exam work, its weight, the exam weight and your target overall mark. The two weights must total 100%. Use the graded average only when it covers all the non-exam work.
-
-Continuing the example, enter **74** for coursework, **50** for each weight and **70** for the target. You need 33 more points. The exam is worth half the unit, so the required exam result is **66/100**.
-
-A zero-weight exam cannot change your result. A calculated minimum of zero still leaves any attendance, submission or exam hurdle requirements in force.
-
-## Back up and restore your data
-
-1. On the original device, open **Settings > Data & storage > Export backup** and select **Export**. Keep the JSON file somewhere private.
-2. On the destination, export any data you want to keep first. Restoring a backup replaces the current records.
-3. Choose **Restore backup**, select the JSON file and confirm. Check a saved unit, its assessment rows and your WAM inputs.
-4. Keep the original file until you have checked the restored data. Older language preferences do not change the English interface.
-
-Backups can include unit names, grades, calculator inputs, preferences and cached catalogue data. They are plain text. Do not post them in issues or commit them to a repository. Private browsing, a different browser profile or clearing local storage can make saved work unavailable.
-
-The optional catalogue uses a [public unit list](https://github.com/monashcoding/TheBetterHandbookAPI) through a website proxy or direct download. You can also import a catalogue CSV. A catalogue CSV is separate from your personal JSON backup. Check current unit details against the official handbook.
+> [!WARNING]
+> Restoring replaces current records. Clearing browser site data can erase saved work. Export a backup first and never attach a personal backup to a public issue.
 
 ## Troubleshooting
 
-| Symptom | What to check |
-| --- | --- |
-| Download buttons are inactive | Use Releases directly. The source website has no release tag until the deployment archive is prepared. |
-| My records look empty | Return to the original browser profile, site address or desktop app and export a backup there. |
-| A backup is rejected | Use an unmodified JSON export. The importer checks the file size, schema and unit identifiers. |
-| The course search has no results | Check connectivity, reload the catalogue or add a custom unit. |
-| The WAM looks too high or low | Check credit equivalents, level counts and whether you entered a weighted semester average. |
-| An old interface still appears | Back up first, apply any available app update and reopen the app. Check whether the hosted site has been redeployed. |
+<details>
+<summary>Why does my unit average look different from my points earned?</summary>
+
+The average covers graded work only. Points earned measure its contribution to the entire unit. In the example above, 74% on half the unit contributes 37 points.
+
+</details>
+
+<details>
+<summary>Why is the unit catalogue unavailable?</summary>
+
+The optional [unit catalogue](https://github.com/monashcoding/TheBetterHandbookAPI) needs a connection for a fresh download. Try **Reload**, import a catalogue CSV or type a custom unit name. A CSV contains catalogue entries. Use a JSON backup to restore your marks.
+
+</details>
+
+<details>
+<summary>Why do I see an older version or a different language?</summary>
+
+Open the live site online, close older calculator tabs and reopen the app. Check **Settings → Language** in the window you are using. The hosted website is deployed separately from GitHub. Avoid clearing site data before exporting a backup.
+
+</details>
 
 ## Development
 
-Use Node.js 24 with npm. From a terminal, run the following commands.
+The current Lite source is in [lite/website](lite/website). It uses HTML, CSS and JavaScript without a build step. The root Electron project and its desktop workflow are retained for the earlier edition.
+
+<details>
+<summary>Run Lite locally and test it</summary>
+
+From the repository root, use Node.js 24 for tests and Python 3 for a local static server.
 
 ```sh
-git clone https://github.com/C2mmm-web/grade-calculator.git
-cd grade-calculator
-npm test
-npm install
-npm start
-```
-
-The tests use the Node.js standard library. The desktop app requires Electron. To preview the web interface with Python 3, run the following command and open [localhost](http://localhost:8080/).
-
-```sh
+cd lite
+node --test check.cjs
 python3 -m http.server 8080 --bind 127.0.0.1 --directory website
 ```
 
-A basic static server does not apply Netlify redirects. For local installers, run `npm run dist:mac` on macOS or `npm run dist:win` on Windows after installing dependencies. Look in `dist/`.
+Open [localhost:8080](http://localhost:8080/). The static server does not apply Netlify proxy rules. Test offline behaviour after the service worker has activated.
 
-### Repository map
+| File | Responsibility |
+| :--- | :--- |
+| [index.html](lite/website/index.html) | Calculators, bilingual interface, unit records and backups |
+| [manifest.webmanifest](lite/website/manifest.webmanifest) | App name, icons and standalone window settings |
+| [sw.js](lite/website/sw.js) | Offline cache and version updates |
+| [_headers](lite/website/_headers) | Netlify response headers |
+| [_redirects](lite/website/_redirects) | Catalogue proxy and redirects from former download pages |
+| [check.cjs](lite/check.cjs) | Calculation, language, backup and offline asset tests |
 
-| Path | Purpose |
-| --- | --- |
-| website/index.html | Calculators, unit management, settings and backup logic |
-| website/download.html | Desktop download choices and release links |
-| website/pwa.html | Device-specific web installation guide |
-| website/sw.js | Offline cache and app updates |
-| main.cjs | Electron desktop entry point |
-| package.json and build/ | Package versions, installer options and icons |
-| tests/app.test.cjs | Calculation, backup, website and language checks |
-| scripts/prepare-website.cjs | Generates a deployable website for one release tag |
-| .github/workflows/build.yml | Automated verification, packaging and release jobs |
+</details>
 
-### Build and deploy
+<details>
+<summary>Deploy the Lite website to Netlify</summary>
 
-Relevant changes on main or a manual **Build desktop installers** run start verification. The workflow runs tests, resolves a shared dependency lock and builds both architectures on macOS and Windows. It checks the packaged architectures and uploads the individual artifacts.
+Publish only the contents of **lite/website**. For a manual upload, run the following from the repository root on macOS or Linux.
 
-On the public upstream main branch, the publish job waits for all four builds. It creates a GitHub pre-release containing the installers, checksums and **Netlify-Website.zip**, then compares downloaded installers with the build outputs. Check the final job status before sharing links.
+```sh
+(cd lite/website && zip -r ../../Grade-Calculator-Lite.zip .)
+```
 
-To deploy, extract Netlify-Website.zip from the chosen successful release and deploy the folder containing index.html to Netlify. The preparation script recreates the netlify-site directory, sets the release URLs and versions the offline cache. Keep source edits in website/. After deployment, test the calculator, backup round trip and all four download links in a fresh browser profile.
+Check that index.html, the manifest, icons, sw.js, _headers and _redirects are at the archive root. Upload the archive to the existing Netlify project. When changing cached files, update the cache version in sw.js. Verify the production URL, both languages, a sample calculation and offline reopening.
+
+</details>
+
+---
+
+Independent student project. Grade Calculator is unaffiliated with Monash University. Check your official course rules, assessment hurdles and transcript for academic decisions.
