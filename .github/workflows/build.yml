@@ -1,0 +1,114 @@
+name: Build desktop installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['website/**', 'scripts/**', 'tests/**', 'build/**', 'package*.json', 'main.cjs', '.github/workflows/build.yml']
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lock
+          path: package-lock.json
+          overwrite: true
+  build:
+    needs: verify
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, target: mac, arch: arm64, file: Grade-Calculator-Mac-arm64.dmg}
+          - {os: macos-15, target: mac, arch: x64, file: Grade-Calculator-Mac-x64.dmg}
+          - {os: windows-2025, target: win, arch: x64, file: Grade-Calculator-Windows-x64.exe}
+          - {os: windows-2025, target: win, arch: arm64, file: Grade-Calculator-Windows-arm64.exe}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dependency-lock
+      - run: npm ci --no-audit --no-fund
+      - run: npx electron-builder --${{ matrix.target }} --${{ matrix.arch }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - if: runner.os == 'macOS'
+        run: |
+          hdiutil verify "dist/${{ matrix.file }}"
+          binary=$(find dist -path '*/Grade Calculator.app/Contents/MacOS/Grade Calculator' -print -quit)
+          lipo -verify_arch "${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}" "$binary"
+          codesign --verify --deep --strict "${binary%/Contents/MacOS/*}"
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Get-ChildItem dist -Filter 'Grade Calculator.exe' -Recurse | Select-Object -First 1
+          $data = [IO.File]::ReadAllBytes($app.FullName)
+          $machine = [BitConverter]::ToUInt16($data, [BitConverter]::ToInt32($data,60)+4)
+          $expected = if ('${{ matrix.arch }}' -eq 'arm64') { 0xaa64 } else { 0x8664 }
+          if ($machine -ne $expected) { throw 'Unexpected Windows architecture' }
+          if ((Get-Item 'dist/${{ matrix.file }}').Length -lt 1MB) { throw 'Invalid installer' }
+      - uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: ${{ matrix.file }}
+          path: dist/${{ matrix.file }}
+          if-no-files-found: error
+          compression-level: 0
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'C2mmm-web/grade-calculator' && !github.event.repository.private
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Grade-Calculator-*
+          path: installers
+          merge-multiple: true
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="desktop-v1.4.0-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          (cd installers && sha256sum *.dmg *.exe > SHA256SUMS.txt && test "$(wc -l < SHA256SUMS.txt)" -eq 4)
+          node scripts/prepare-website.cjs "$GITHUB_REPOSITORY" "$tag"
+          (cd netlify-site && zip -qr ../Netlify-Website.zip .)
+          gh release create "$tag" installers/*.dmg installers/*.exe installers/SHA256SUMS.txt Netlify-Website.zip --target "$GITHUB_SHA" --title "Grade Calculator 1.4.0 (test build)" --notes "Unsigned or ad-hoc signed test installers. Not notarized. Export your browser backup before moving to desktop." --prerelease
+          for file in installers/*.dmg installers/*.exe; do
+            curl --fail --location --retry 5 --retry-all-errors --silent --show-error --output check.bin "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/${file##*/}"
+            cmp "$file" check.bin
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Netlify-Website
+          path: netlify-site/
+          include-hidden-files: true
+          if-no-files-found: error
