@@ -2,7 +2,7 @@
   <img src="lite/website/icon-192.png" width="72" height="72" alt="">
   <h1>Grade Calculator</h1>
   <p>Track assessment marks, work out the exam score you need and plan your WAM or GPA.</p>
-  <h3><a href="https://unrivaled-biscotti-cce74a.netlify.app/">Open Grade Calculator ↗</a></h3>
+  <h3><a href="https://grade-calculator-dha.pages.dev/">Open Grade Calculator ↗</a></h3>
   <p>Eight Australian universities · English, Simplified Chinese and Traditional Chinese · No account or download required</p>
 </div>
 
@@ -10,7 +10,7 @@
 
 ## Start here
 
-Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, tablet or computer. Search for your university by name or abbreviation and select its card. The app remembers your choice.
+Open the [web app](https://grade-calculator-dha.pages.dev/) on a phone, tablet or computer. Search for your university by name or abbreviation and select its card. The app remembers your choice.
 
 **Languages** · The app supports three languages. Tap the language button at the top right to cycle through **English → Simplified Chinese → Traditional Chinese**. You can also tap **Settings → Language**. The app remembers your choice across universities.
 
@@ -29,7 +29,7 @@ Open the [web app](https://unrivaled-biscotti-cce74a.netlify.app/) on a phone, t
 
 ## Install or add a shortcut
 
-You can use [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) in your browser or add an icon for one-tap access. No app store, installer or GitHub download is required. Open the calculator link in the browser you want to use before following the steps below.
+You can use [Grade Calculator](https://grade-calculator-dha.pages.dev/) in your browser or add an icon for one-tap access. No app store, installer or GitHub download is required. Open the calculator link in the browser you want to use before following the steps below.
 
 > **Already tracking grades?** Export each university's data first in **Settings → Data & storage → Export backup → Export**. A web app may use separate storage. If your units are missing, select the same university and import the backup. Restoring replaces that university's records in the destination.
 
@@ -37,7 +37,7 @@ You can use [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) i
 
 **Safari**
 
-1. Open [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) in Safari and tap **Share**. If the button is hidden, tap **More (…)** first.
+1. Open [Grade Calculator](https://grade-calculator-dha.pages.dev/) in Safari and tap **Share**. If the button is hidden, tap **More (…)** first.
 2. Scroll down and tap **Add to Home Screen**. If it is missing, tap **Edit Actions** and add it.
 3. Turn on **Open as Web App** if available, then tap **Add**.
 4. Tap the Grade Calculator icon on your Home Screen to launch it.
@@ -48,7 +48,7 @@ You can use [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) i
 
 **Chrome**
 
-1. Open [Grade Calculator](https://unrivaled-biscotti-cce74a.netlify.app/) and tap **⋮** beside the address bar.
+1. Open [Grade Calculator](https://grade-calculator-dha.pages.dev/) and tap **⋮** beside the address bar.
 2. Choose **Install and create shortcut** or **Add to Home screen**, depending on your Chrome version.
 3. Tap **Install** and confirm. If you only see **Create shortcut**, choose it and tap **Add**. A shortcut may open in a browser tab.
 
@@ -80,7 +80,7 @@ Every university has **Unit Grade** and **Final Exam**. Available planners inclu
 | The University of Western Australia | Yes | 7 | Weight marks and grade points by eligible credit points. Check special grades and course-specific exclusions with [UWA](https://www.uwa.edu.au/students/your-studies/exams-assessments-and-results/results-and-progressions). |
 | Adelaide University | Yes | 7 | For transition GPA, select the original institution and enter original units. For WAM, enter converted Adelaide University units. |
 
-The table shows which planners are available and the maximum GPA. **N/A** means the app does not offer that planner. See [calculation rules and university sources](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/RULES.md) for exclusions, grade thresholds and exceptions.
+The table shows which planners are available and the maximum GPA. **N/A** means the app does not offer that planner. See [calculation rules and university sources](https://github.com/C2mmm-web/grade-calculator/blob/cloudflare-release/lite/RULES.md) for exclusions, grade thresholds and exceptions.
 
 **UWA** · The standard formulas and grade values match [UWA India’s published guidance](https://india.uwa.edu.au/current-students/assessment/results-and-progression). Applicability to every Australian program and cohort remains unverified.
 
@@ -193,13 +193,15 @@ Use sliders to explore scenarios and type for finer control up to three decimal 
 
 ## Course database
 
-In **Settings → Data & storage**, open **Course database** to check the selected university, source, record count, handbook year, update information and known gaps. [Catalogue coverage](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/catalogues/README.md) varies. A historical or 2027 listing does not guarantee an offering in your semester.
+In **Settings → Data & storage**, open **Course database** to check the selected university, source, record count, handbook year, update information and known gaps. [Catalogue coverage](https://github.com/C2mmm-web/grade-calculator/blob/cloudflare-release/lite/catalogues/README.md) varies. A historical or 2027 listing does not guarantee an offering in your semester.
 
 - Use **Reload** if search fails. Open **Official Handbook** to check availability or an uncertain credit value. Custom units work even when the catalogue is unavailable.
 - Use **Import CSV** for a local course list. Start with `code,title,credits,level`. Code and title are required. Credits and level are optional. Import the list under the correct university.
 - A course CSV supplies search entries. To move personal marks, use a JSON backup.
 
 ## Settings and backups
+
+**Changing sites?** Export each university from your previous site in the browser or installed app where you entered your marks. Back up any existing records on the new site before importing. Each site has separate storage.
 
 **General** · Use **Change university** to switch workspaces. Return to the original university to see its records and calculator inputs. Language and appearance are shared. Choose light, dark or system appearance without re-entering marks.
 
@@ -216,8 +218,8 @@ In **Settings → Data & storage**, open **Course database** to check the select
 
 ## Project information
 
-**Web build 2.0.4** · Check **Settings → About** for your version. The `main` branch still contains Monash Lite 1.5.5. The [eight-university source](https://github.com/C2mmm-web/grade-calculator/tree/go8-preview/lite) is a development snapshot without bundled course indexes.
+**Web build 2.0.5** · Check **Settings → About** for your version. Cloudflare Pages automatically publishes [the complete eight-university website](https://github.com/C2mmm-web/grade-calculator/tree/cloudflare-release/lite/website) from the `cloudflare-release` branch.
 
-[Report an issue](https://github.com/C2mmm-web/grade-calculator/issues) · [Developer notes](https://github.com/C2mmm-web/grade-calculator/blob/go8-preview/lite/VALIDATION.md)
+[Report an issue](https://github.com/C2mmm-web/grade-calculator/issues) · [Developer notes](https://github.com/C2mmm-web/grade-calculator/blob/cloudflare-release/lite/VALIDATION.md)
 
 Independent student project. Estimates are unofficial. University rules take precedence.
